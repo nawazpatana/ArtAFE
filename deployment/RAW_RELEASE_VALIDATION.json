@@ -1,0 +1,20 @@
+{
+  "source_dataset_files_verified": 49039,
+  "raw_verification_command": "python deployment/dataset.py",
+  "committed_dataset_text_blobs_verified": 24,
+  "staged_lfs_pointers_verified": 49026,
+  "extra_lfs_paths": [],
+  "previous_archive_parts_in_reachable_history": false,
+  "previous_archive_oids_in_lfs_store": false,
+  "lfs_fsck": "OK",
+  "git_fsck": "passed; one harmless dangling intermediate documentation blob",
+  "fresh_local_clone": {
+    "smudge_disabled": true,
+    "selective_inference_pull": true,
+    "r1_offline_prediction": "amusement",
+    "r3_offline_prediction": "amusement",
+    "undownloaded_raw_image_pointers": 49015,
+    "ordinary_dataset_text_files_present": 24
+  },
+  "remote_push_performed": false
+}

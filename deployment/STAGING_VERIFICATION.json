@@ -30,5 +30,9 @@
   "extra_lfs_paths": [],
   "previous_archive_objects_present": false,
   "all_raw_files_present_in_index": true,
-  "raw_dataset_text_files_in_ordinary_git": true
+  "raw_dataset_text_files_in_ordinary_git": true,
+  "total_tracked_files": 49989,
+  "ordinary_git_paths": 963,
+  "ordinary_git_file_bytes": 209558479,
+  "total_logical_upload_bytes": 21250283578
 }
