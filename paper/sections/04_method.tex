@@ -1,0 +1,57 @@
+\section{Method}\label{sec:method}
+
+Figure~\ref{fig:pipeline} summarises the model and the ablations. All heads are trained on cached features; the image encoder is never updated.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_pipeline.pdf}
+\caption{ArtFAE-Net and the ablation map. Top: a frozen CLIP ViT-L/14@336 provides a global embedding $g$ and pooled patch tokens; the attribute vector $a$ and the attribute sentence embedding $t$ are two further views of the same image statistics (the sentence is a deterministic function of four attributes). AGF fuses $g$, $a$ and $t$ into $h$; ECSA adds a regional logit per emotion; the softmax output is compared with the human vote distribution $y$. Bottom: components present in each pre-registered comparison (H1--H5) and in the MLP control.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Frozen image features}
+We use CLIP ViT-L/14@336 \citep{radford2021clip,dosovitskiy2021vit} with a pinned model revision. For each image we store the projected, $\ell_2$-normalised global embedding $g \in \mathbb{R}^{\val{dimG}}$ and the last-layer patch tokens, average-pooled on the token grid to \val{grid}$\times$\val{grid} positions of dimension \val{dimP}. The development history (Section~\ref{sec:res-dev}) also uses CLIP ViT-B/32 features. The image encoder has \val{clipParams} parameters, none of which is trained.
+
+\subsection{Measurable attributes and attribute text}\label{sec:attributes}
+The attribute vector $a$ contains \val{nAttr} deterministic measurements computed on the image resized to \val{imgRes}$\times$\val{imgRes} pixels: mean red, green and blue; hue statistics; HSV saturation and its variance; HSV value; warm and cool pixel fractions; luma mean, standard deviation, dark and bright fractions and percentile contrast; edge density overall and per quadrant (gradient magnitude above \val{edgeT}); and an eight-bin saturation-weighted hue histogram. Each attribute is $z$-scored with the training set's statistics. Appendix Table~\ref{tab:features} gives every formula and threshold. These are image statistics, not aesthetic judgements; the source code describes them as ``deterministic image measurements, not subjective aesthetic judgments''.
+
+The attribute text $t$ is the CLIP text embedding of a sentence produced by a fixed template from only \val{nSentAttr} of the attributes (luma mean, luma standard deviation, warm and cool fractions), for example ``Low overall brightness, moderate luminance contrast, and predominantly warm colors.'' Three thresholds per slot give \val{nSent} possible sentences, all of which occur (Appendix Table~\ref{tab:sentences}). The three inputs $g$, $a$ and $t$ are therefore not independent sources of evidence: $a$ summarises low-order image statistics that a CLIP embedding of the same image may already encode, and $t$ is a coarse quantisation of four entries of $a$.
+
+\subsection{ArtFAE-Net}\label{sec:model}
+\paragraph{Attribute-guided fusion (AGF)} Each input is projected to \val{hid} dimensions, the projections are concatenated, multiplied element-wise by a learned sigmoid gate, and fused:
+\begin{equation}
+u = [W_g g;\, W_a a;\, W_t t], \qquad h = \mathrm{GELU}\big(\mathrm{LN}(W_f\,(u \odot \sigma(G(u))))\big) \in \mathbb{R}^{128},
+\end{equation}
+where $G$ is a two-layer bottleneck and LN is layer normalisation.
+
+\paragraph{Emotion-conditioned spatial attention (ECSA)} From $h$, ECSA forms one query $q_c$ per emotion, attends over the pooled patch tokens $x_1,\dots,x_P$ and returns a regional logit:
+\begin{equation}
+\alpha_{c,p} = \mathrm{softmax}_p\!\left(\frac{q_c^\top K x_p}{\sqrt{d}}\right), \qquad r_c = \sum_p \alpha_{c,p} V x_p, \qquad s_c = \langle r_c, u_c \rangle,
+\end{equation}
+with learned $K$, $V$ and per-emotion vectors $u_c$. The output logits are $z = W_o h + s$ and the prediction is $\hat p = \mathrm{softmax}(z)$. The maps $\alpha_{c,\cdot}$ are the ``attention maps'' shown in Figure~\ref{fig:attention}.
+
+The full model (R1) has \val{parr1} trainable parameters. Removing both attribute inputs and their parameters gives \val{parnoattr}; removing ECSA gives \val{parnoecsa}; AGF on the global embedding alone (no attributes, no ECSA) gives \val{paragfonly}.
+
+\subsection{Training}\label{sec:training}
+All models minimise the soft cross-entropy $-\sum_c y_c \log \hat p_c$ to the vote distribution with AdamW (learning rate \val{lr}, weight decay \val{wd}), a cosine schedule over \val{ep} epochs, batch size \val{bs}, mixed-precision training and gradient clipping, and early stopping with patience \val{pat}. The checkpoint is the epoch with the lowest validation softCE. Every configuration is trained with \val{nSeeds} seeds (\val{seedLo}--\val{seedHi}); the seed fixes initialisation and data order. Appendix Table~\ref{tab:hparams} lists all settings. During development the checkpoint was selected by validation macro-F1 instead; that rule is used only in the development history and for the descriptive R3$_{\text{MF1}}$ model.
+
+\subsection{Handling class imbalance}\label{sec:imbalance}
+We study three mechanisms. (i) A \emph{balanced sampler} draws training artworks with probability inversely proportional to the frequency of their dominant emotion. (ii) A \emph{presence head} predicts, from $h$, whether each emotion received at least one vote, trained with a positively weighted binary cross-entropy added with weight \val{lamP}; R3 combines (i) and (ii). (iii) \emph{Class weighting} multiplies the targets by weights $w_c \propto f_c^{-\val{wPow}}$, where $f_c$ is the training vote frequency of emotion $c$, clipped to [\val{wMin}, \val{wMax}] and scaled so that the frequency-weighted mean weight is one. On the 43K training set this gives, for example, \val{wAng} for anger and \val{wCon} for contentment. In the third development evaluation we also tested a \emph{prior correction} that adds $\log \pi^{\text{val}}_c - \log \pi^{\text{train}}_c$ to the logits.
+
+\subsection{The optimum of the class-weighted objective}\label{sec:weighted}
+For one artwork, class weighting minimises $L_w(p) = -\sum_c w_c y_c \log p_c$ over the probability simplex. With a Lagrange multiplier $\lambda$ for the constraint that the probabilities sum to one, stationarity gives $w_c y_c / p_c = \lambda$, hence
+\begin{equation}\label{eq:pstar}
+p^\ast_c = \frac{w_c\, y_c}{\sum_k w_k\, y_k}.
+\end{equation}
+Three consequences follow. First, relative to the votes, the optimum multiplies the mass of each emotion by $w_c / \bar w(y)$ with $\bar w(y) = \sum_k w_k y_k$, so mass moves towards up-weighted (rare) emotions in proportion to their weights. Second, the unweighted softCE of $p^\ast$ exceeds its floor by $\mathrm{KL}(y\,\|\,p^\ast)$, which is non-negative and zero only when $w$ is constant on the emotions that received votes; a model that learns the weighted optimum must therefore lose distribution fidelity. Third, the arg\,max of $p^\ast$ is the arg\,max of $w_c y_c$, so on an artwork whose plurality is a frequent emotion the predicted label switches to a rarer emotion whenever its weight ratio exceeds its vote ratio. This raises recall, and hence F1, for rare emotions at the cost of the frequent ones, which is what macro-F1 rewards.
+
+\paragraph{Empirical check (post hoc, validation)} We compared the class-weighted models' saved validation predictions with Eq.~\eqref{eq:pstar}, using no new training and no holdout data. On the \val{psNval} validation artworks, the exact optimum would cost \val{psKL} softCE relative to the votes; the class-weighted models paid \val{psDce} relative to R1 with the same seed. Their mean predicted class mass was closer to the mass of $p^\ast$ than to the mass of $y$ in every seed (mean absolute error per class \val{psErrP} versus \val{psErrY}). The per-class log-ratio of predicted mass (weighted model over R1) agreed with the log-ratio predicted by $p^\ast$ (over $y$) with Pearson correlation \val{psR42}, \val{psR43} and \val{psR44} for three seeds, but only \val{psR45} and \val{psR46} for the other two; for anger the predicted shift was \val{psAngPred} on the log scale and the observed shift \val{psAngObs}. The class-weighted models thus move in the direction and roughly by the amount that Eq.~\eqref{eq:pstar} predicts, without reaching the optimum, and the agreement varies between seeds.
+
+\subsection{Baselines}\label{sec:baselines}
+\begin{itemize}
+\item \textbf{Constant predictors:} the mean training vote distribution, and the one-hot majority class (reported only for classification).
+\item \textbf{Linear probe:} a single linear layer from $g$ to the nine logits (\val{parprobe} parameters). Because a linear model converges more slowly than the fusion network, the pre-registered probe was given its own budget (up to \val{probeEpMax} epochs, patience \val{probePat}) and learning rate (\val{probeLr}, chosen on validation from three values); a probe trained with the shared recipe is reported for reference.
+\item \textbf{MLP:} a two-layer perceptron on $g$ with \val{parmlp} parameters, matched to the model without attributes.
+\item \textbf{B5:} the earlier concatenation baseline, an MLP on $[g; a; t]$ (\val{parB5} parameters).
+\item \textbf{AGF-only:} AGF on $g$ alone, without attributes and without ECSA.
+\end{itemize}

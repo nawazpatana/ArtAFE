@@ -1,0 +1,72 @@
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{placeins}
+\usepackage{adjustbox}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+
+\input{numbers}
+\newcommand{\softce}{\mathrm{softCE}}
+\newcommand{\PH}{\textsuperscript{PH}}
+% open items for the authors: visible in the PDF, grep for \todo
+\DeclareRobustCommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\journal{KSII Transactions on Internet and Information Systems}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Do Measurable Attributes and Spatial Attention Help? A Pre-registered Study of Artwork Emotion Distribution Prediction with Frozen CLIP}
+
+\author[ntcu1]{Nawazish Hussain\corref{cor1}}
+\ead{nawazishpatana@gmail.com}
+\ead[url]{https://orcid.org/0009-0008-6376-6851}
+\author[ntcu2]{Shih-yun Lu}
+\ead{lucia@mail.ntcu.edu.tw}
+
+\cortext[cor1]{Corresponding author. \todo{CONFIRM corresponding author --- currently Nawazish Hussain; confirm with Prof.\ Lu} \todo{CONFIRM author order}}
+% \todo items in the two affiliations are plain text: elsarticle's affiliation fields reject any macro
+\affiliation[ntcu1]{addressline={[TODO: CONFIRM department]},
+            organization={National Taichung University of Education},
+            city={Taichung},
+            country={Taiwan}}
+\affiliation[ntcu2]{addressline={[TODO: CONFIRM department; AI New Media Art Lab]},
+            organization={National Taichung University of Education},
+            city={Taichung},
+            country={Taiwan}}
+
+\input{sections/00_abstract}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_related}
+\input{sections/03_data}
+\input{sections/04_method}
+\input{sections/05_protocol}
+\input{sections/06_results}
+\input{sections/07_discussion}
+\input{sections/08_limitations}
+\input{sections/09_conclusion}
+\input{sections/10_backmatter}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{refs}
+
+\clearpage
+\appendix
+\input{sections/11_appendix}
+\input{sections/12_biographies}
+
+\end{document}

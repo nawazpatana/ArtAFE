@@ -1,0 +1,30 @@
+\section{Attribute specification}\label{app:features}
+Table~\ref{tab:features} specifies the \val{nAttr} attributes and Table~\ref{tab:sentences} the \val{nSent} template sentences, transcribed from the feature code. Before the network each attribute is $z$-scored with the mean and standard deviation of the training split of the respective run, stored with each checkpoint. Two properties matter for interpretation: the hue sine and cosine features are biased towards red, because achromatic pixels receive hue zero and these two features are not saturation-weighted; and the edge threshold is defined at the resized resolution, after a resize that does not preserve aspect ratio.
+
+\input{tables/tab_features}
+\input{tables/tab_sentences}
+\FloatBarrier
+
+\section{Subset construction}\label{app:subsets}
+The v1 subset is a seed-controlled stratified selection from the artworks with consistent style metadata and a usable image; its class proportions match the natural ones. The v2 subset is an export described as ``user-reviewed''; its source folders and review records no longer exist, and a filename-change audit refers to an intermediate manifest that is not v1. Table~\ref{tab:v2} describes v2 empirically by stratum: its inclusion rate is roughly uniform except for anger and disgust, which are included much more often than in v1, and ``something else'', which is under-represented. The 43K training set was built by a recorded command from every ArtEmis artwork with a usable image, minus the v2 validation and test artworks, without enrichment. The leakage audit, carried out before this study, traced each of the project's \val{auditN} earlier checkpoints to its training artworks and feature cache; \val{auditExcl} of them had been trained on sets that overlap the v2 validation and test splits and were excluded from every test comparison. All models in this paper were trained afterwards on the 43K or paper 14K training sets, which exclude the validation and earlier test artworks by construction, and the holdout excludes every artwork used anywhere in the project.
+
+\input{tables/tab_v2}
+\FloatBarrier
+
+\section{Full validation results}\label{app:val}
+\input{tables/tab_val_full}
+\FloatBarrier
+
+\section{Duplicate classification}\label{app:dups}
+Table~\ref{tab:dups} summarises the visual classification of all pHash candidate pairs. Each contact sheet showed the two images side by side with their identifiers and Hamming distance; the classification and a one-line reason were recorded for every pair before the holdout was finalised, and the builder refused to finalise while any pair lacked either.
+
+\input{tables/tab_duplicates}
+\FloatBarrier
+
+\section{Hyperparameters and parameter counts}\label{app:hparams}
+\input{tables/tab_hparams}
+\input{tables/tab_params}
+\FloatBarrier
+
+\section{Deviation from the original training code (mixed precision)}\label{app:amp}
+The training loop copies the optimisation of the original ArtFAE-Net code with one deliberate difference. The original code raised an error when a mixed-precision (fp16) step produced non-finite gradients, which had crashed one of its own baseline runs. Our loop uses the standard gradient-scaler behaviour instead: such a step is skipped and the loss scale reduced. Steps with finite gradients are unchanged, and the number of skipped steps is logged per epoch in each run's training history.

@@ -1,0 +1,46 @@
+key,verified,source_url,sources
+achlioptas2021artemis,yes,https://doi.org/10.1109/cvpr46437.2021.01140 https://arxiv.org/abs/2101.07396,crossref: 10.1109/cvpr46437.2021.01140; arXiv 2101.07396
+mohamed2022artemis2,yes,https://doi.org/10.1109/cvpr52688.2022.02058 https://arxiv.org/abs/2204.07660,crossref: 10.1109/cvpr52688.2022.02058; arXiv 2204.07660
+zhang2026profocus,yes,https://arxiv.org/abs/2608.13974,arXiv 2608.13974
+xu2026amhnet,yes,https://doi.org/10.1016/j.eswa.2025.129954,crossref: 10.1016/j.eswa.2025.129954
+tan2019artgan,yes,https://doi.org/10.1109/tip.2018.2866698,crossref: 10.1109/tip.2018.2866698
+mohammad2018wikiartemotions,yes,https://aclanthology.org/L18-1197/,publisher page confirms title
+machajdik2010affective,yes,https://doi.org/10.1145/1873951.1873965,crossref: 10.1145/1873951.1873965
+yang2023emoset,yes,https://doi.org/10.1109/iccv51070.2023.01864 https://arxiv.org/abs/2307.07961,crossref: 10.1109/iccv51070.2023.01864; arXiv 2307.07961
+yang2018wscnet,yes,https://doi.org/10.1109/cvpr.2018.00791,crossref: 10.1109/cvpr.2018.00791
+radford2021clip,yes,https://arxiv.org/abs/2103.00020 https://proceedings.mlr.press/v139/radford21a.html,arXiv 2103.00020; publisher page confirms title
+dosovitskiy2021vit,yes,https://arxiv.org/abs/2010.11929,"arXiv 2010.11929; venue 'ICLR camera-ready' stated in arXiv comment/journal-ref; year 2021: ICLR camera-ready version (arXiv v2, posted 2021-06-03); ICLR 2021"
+geng2016ldl,yes,https://doi.org/10.1109/tkde.2016.2545658,crossref: 10.1109/tkde.2016.2545658
+cui2019classbalanced,yes,https://doi.org/10.1109/cvpr.2019.00949 https://arxiv.org/abs/1901.05555,crossref: 10.1109/cvpr.2019.00949; arXiv 1901.05555
+menon2021logit,yes,https://arxiv.org/abs/2007.07314,arXiv 2007.07314; venue 'ICLR 2021' stated in arXiv comment/journal-ref; year 2021: venue year from arXiv comment
+guo2017calibration,yes,https://arxiv.org/abs/1706.04599 https://proceedings.mlr.press/v70/guo17a.html,arXiv 1706.04599; publisher page confirms title
+petsiuk2018rise,yes,https://arxiv.org/abs/1806.07421 http://bmvc2018.org/programmedetail.html,arXiv 1806.07421; publisher page confirms title
+adebayo2018sanity,yes,https://arxiv.org/abs/1810.03292 https://papers.nips.cc/paper_files/paper/2018/hash/294a8ed24b1ad22ec2e7efea049b8737-Abstract.html,arXiv 1810.03292; publisher page confirms title
+selvaraju2017gradcam,yes,https://doi.org/10.1109/iccv.2017.74 https://arxiv.org/abs/1610.02391,crossref: 10.1109/iccv.2017.74; arXiv 1610.02391
+jain2019attention,yes,https://doi.org/10.18653/v1/n19-1357 https://arxiv.org/abs/1902.10186,crossref: 10.18653/v1/n19-1357; arXiv 1902.10186
+wiegreffe2019attention,yes,https://doi.org/10.18653/v1/d19-1002 https://arxiv.org/abs/1908.04626,crossref: 10.18653/v1/d19-1002; arXiv 1908.04626
+holm1979simple,no,,crossref search: best title similarity 0.61
+schuirmann1987tost,yes,https://doi.org/10.1007/bf01068419,crossref: 10.1007/bf01068419
+lakens2017equivalence,yes,https://doi.org/10.1177/1948550617697177,crossref: 10.1177/1948550617697177
+efron1993bootstrap,yes,https://doi.org/10.1007/978-1-4899-4541-9,crossref: 10.1007/978-1-4899-4541-9
+bouthillier2021variance,yes,https://arxiv.org/abs/2103.03098 https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html,arXiv 2103.03098; publisher page confirms title
+nosek2018preregistration,yes,https://doi.org/10.1073/pnas.1708274114,crossref: 10.1073/pnas.1708274114
+alain2016probes,yes,https://arxiv.org/abs/1610.01644,arXiv 1610.01644
+kornblith2019transfer,yes,https://doi.org/10.1109/cvpr.2019.00277 https://arxiv.org/abs/1805.08974,crossref: 10.1109/cvpr.2019.00277; arXiv 1805.08974
+kumar2022finetuning,yes,https://arxiv.org/abs/2202.10054,arXiv 2202.10054; venue 'ICLR (Oral) 2022' stated in arXiv comment/journal-ref
+zhao2022affective,yes,https://doi.org/10.1109/tpami.2021.3094362 https://arxiv.org/abs/2106.16125,crossref: 10.1109/tpami.2021.3094362; arXiv 2106.16125
+yang2017joint,yes,https://doi.org/10.24963/ijcai.2017/456,crossref: 10.24963/ijcai.2017/456
+peng2015mixed,yes,https://doi.org/10.1109/cvpr.2015.7298687,crossref: 10.1109/cvpr.2015.7298687
+gao2017dldl,yes,https://doi.org/10.1109/tip.2017.2689998 https://arxiv.org/abs/1611.01731,crossref: 10.1109/tip.2017.2689998; arXiv 1611.01731
+kang2020decoupling,yes,https://arxiv.org/abs/1910.09217,arXiv 1910.09217; venue 'ICLR 2020' stated in arXiv comment/journal-ref; year 2020: venue year from arXiv journal-ref
+xie2024emovit,yes,https://doi.org/10.1109/cvpr52733.2024.02511 https://arxiv.org/abs/2404.16670,crossref: 10.1109/cvpr52733.2024.02511; arXiv 2404.16670
+zhang2024sevlm,yes,https://arxiv.org/abs/2403.11150,arXiv 2403.11150
+zhang2025emosem,yes,https://arxiv.org/abs/2504.14658,arXiv 2504.14658
+zhang2026agsr,yes,https://arxiv.org/abs/2605.15755,arXiv 2605.15755
+mai2026vsag,yes,https://arxiv.org/abs/2610.35244,arXiv 2610.35244
+widhoelzl2024clip,yes,https://arxiv.org/abs/2405.06319,arXiv 2405.06319
+li2026artsociety,yes,https://arxiv.org/abs/2609.13240,arXiv 2609.13240
+peterson2019human,yes,https://doi.org/10.1109/iccv.2019.00971 https://arxiv.org/abs/1908.07086,crossref: 10.1109/iccv.2019.00971; arXiv 1908.07086
+uma2021disagreement,yes,https://doi.org/10.1613/jair.1.12752,crossref: 10.1613/jair.1.12752
+recht2019imagenet,yes,https://arxiv.org/abs/1902.10811 https://proceedings.mlr.press/v97/recht19a.html,arXiv 1902.10811; publisher page confirms title
+cawley2010overfitting,yes,https://www.jmlr.org/papers/v11/cawley10a.html,publisher page confirms title

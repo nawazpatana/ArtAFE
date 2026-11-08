@@ -1,0 +1,11 @@
+{
+  "regular_files": 49039,
+  "source_bytes": 19455594388,
+  "source_hash_comparison": "every copied file SHA-256 matches original",
+  "image_symlink": "clean_artemis/images -> ../archive/images",
+  "largest_dataset_file": {
+    "path": "artemis_official_data/official_data/artemis_dataset_release_v0.csv",
+    "bytes": 69735455,
+    "sha256": "262fb1710713a0b8c396da40645272ed777cb36152bd4638737417675d90aceb"
+  }
+}

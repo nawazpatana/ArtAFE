@@ -1,0 +1,11 @@
+*
+!Dockerfile
+!app/
+!app/**
+!src/
+!src/**
+!artfae_balance/
+!artfae_balance/**
+!.streamlit/
+!.streamlit/**
+**/__pycache__/

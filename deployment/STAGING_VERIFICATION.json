@@ -1,0 +1,38 @@
+{
+  "dataset_regular_files": 49039,
+  "dataset_symlinks": 1,
+  "dataset_bytes": 19455594388,
+  "dataset_lfs_files": 49015,
+  "dataset_lfs_bytes": 19298152608,
+  "dataset_ordinary_files": 24,
+  "dataset_ordinary_bytes": 157441780,
+  "largest_dataset_file": {
+    "path": "artemis_official_data/official_data/artemis_dataset_release_v0.csv",
+    "bytes": 69735455,
+    "sha256": "262fb1710713a0b8c396da40645272ed777cb36152bd4638737417675d90aceb"
+  },
+  "largest_image": {
+    "path": "archive/images/gustave-dore_the-deluge.jpg",
+    "bytes": 32443139,
+    "sha256": "322d590939c488f2d53c522092d86c9958078286590a69bdcd2593eb01030508"
+  },
+  "largest_release_file": {
+    "path": "app/assets/clip/pytorch_model.bin",
+    "bytes": 1711974081,
+    "sha256": "c6032c2e0caae3dc2d4fba35535fa6307dbb49df59c7e182b1bc4b3329b81801"
+  },
+  "lfs_paths": 49026,
+  "unique_lfs_objects": 49026,
+  "logical_lfs_bytes": 21040725099,
+  "unique_lfs_bytes": 21040725099,
+  "inference_lfs_bytes": 1742572491,
+  "verified_pointer_count": 49026,
+  "extra_lfs_paths": [],
+  "previous_archive_objects_present": false,
+  "all_raw_files_present_in_index": true,
+  "raw_dataset_text_files_in_ordinary_git": true,
+  "total_tracked_files": 49989,
+  "ordinary_git_paths": 963,
+  "ordinary_git_file_bytes": 209558479,
+  "total_logical_upload_bytes": 21250283578
+}
