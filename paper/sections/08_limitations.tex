@@ -1,0 +1,16 @@
+\section{Limitations}\label{sec:limitations}
+
+\begin{itemize}
+\item \textbf{Test reuse during development.} The earlier test set was used for three evaluations and re-analysed afterwards, and our hypotheses were formed after seeing those results. We therefore rest no conclusion on it; but the holdout results are confirmatory only for the five pre-registered hypotheses, and every other holdout analysis (ties, per-class results, baselines) is post hoc.
+\item \textbf{Unknown provenance of the v2 subset.} The rule that selected the subset behind the validation and earlier test sets cannot be reproduced. Validation, used for every checkpoint and every hypothesis, is enriched in anger and disgust relative to the natural distribution.
+\item \textbf{Filename-stem bug.} The \val{nAmb} artworks of \val{nAmbStems} artists with dotted names were excluded from the holdout (and were never used before). The exclusion is conservative with respect to leakage but removes these artists from every evaluation.
+\item \textbf{Residual near-duplicates.} The pHash screen is not exhaustive; reproductions that differ strongly in crop or colour can exceed the threshold. The holdout screen was strict (uncertain pairs excluded), but some duplicates of training artworks may remain.
+\item \textbf{Pooled patch tokens.} ECSA attends over patch tokens average-pooled to \val{grid}$\times$\val{grid} positions. Finer spatial attention might behave differently; our negative result for ECSA applies to this configuration.
+\item \textbf{Frozen backbone and one encoder family.} We studied heads on a frozen CLIP encoder. Fine-tuning, other encoders, or attributes that are not recoverable from the embedding could change the role of the attributes.
+\item \textbf{A single dataset and a single annotation culture.} All results are on ArtEmis with WikiArt images, predominantly Western art, annotated through crowdsourcing; annotator demographics are not available to us. Vote distributions with about \val{votesNat} votes per artwork are themselves noisy estimates of the population of possible responses.
+\item \textbf{Anger.} The holdout contains only \val{nAngHold} unique-top anger artworks, so per-class anger results are imprecise, and the plurality anger label is itself unreliable (Section~\ref{sec:res-anger}).
+\item \textbf{Attention not validated.} The attention maps were not tested for faithfulness or against human annotations of emotional regions; they are visualisations only.
+\item \textbf{Equivalence margin.} The margin of \val{margin} softCE was chosen by us as practically negligible; with a margin below the upper end of H1's interval (\val{H1hi}) equivalence would no longer be established, and that interval excludes zero, so the attributes do have a small, non-zero effect.
+\item \textbf{Descriptive comparisons.} R3$_{\text{MF1}}$ was evaluated under a different selection rule and is descriptive only, as are the ensemble contrasts, the artist-absent subset and the post hoc baselines.
+\item \textbf{Seeds.} Five seeds per model leave the seed standard deviation itself uncertain, and the per-seed-mean contrast does not formally account for seed variance in its intervals.
+\end{itemize}

@@ -1,0 +1,316 @@
+id,claim,value,source_file,field,transform,fmt
+nHold,holdout artworks,"30,280",runs/revision_B/fresh_holdout/composition.json,json:holdout>n,x,"{:,.0f}"
+nHoldU,holdout unique-top artworks,"22,351",runs/revision_B/fresh_holdout/composition.json,json:holdout>n_unique_top,x,"{:,.0f}"
+nHoldT,holdout tied artworks,"7,929",derived,expr:v['nHold']-v['nHoldU'],x,"{:,.0f}"
+tiedHold,holdout tied fraction,0.262,runs/revision_B/fresh_holdout/composition.json,json:holdout>tied_fraction,x,{:.3f}
+tiedNat,natural ArtEmis tied fraction,0.254,runs/revision_B/fresh_holdout/composition.json,json:natural_artemis_release_v0>tied_fraction,x,{:.3f}
+nNat,ArtEmis aggregated artworks,"80,031",runs/revision_B/fresh_holdout/composition.json,json:exclusions>official_artworks_aggregated,x,"{:,.0f}"
+nUsed,already-used artworks excluded,"49,024",runs/revision_B/fresh_holdout/composition.json,json:exclusions>already used,x,"{:,.0f}"
+nAmb,artworks excluded by filename bug,528,runs/revision_B/fresh_holdout/composition.json,json:exclusions>ambiguous painting name: artworks,x,"{:,.0f}"
+nAmbStems,stems behind filename bug,8,runs/revision_B/fresh_holdout/composition.json,json:exclusions>ambiguous painting name: stems,x,"{:,.0f}"
+nDupEx,artworks excluded by duplicate rule,199,runs/revision_B/fresh_holdout/composition.json,json:exclusions>duplicate rule,x,"{:,.0f}"
+nDupRepro,excluded: reproduction,149,runs/revision_B/fresh_holdout/composition.json,"json:exclusions>duplicate rule by class>duplicate rule: pair classified 'same artwork, different reproduction'",x,"{:,.0f}"
+nDupUnc,excluded: uncertain,33,runs/revision_B/fresh_holdout/composition.json,json:exclusions>duplicate rule by class>duplicate rule: pair classified 'uncertain',x,"{:,.0f}"
+nDupSame,excluded: same artwork,17,runs/revision_B/fresh_holdout/composition.json,json:exclusions>duplicate rule by class>duplicate rule: pair classified 'same artwork',x,"{:,.0f}"
+nUndec,undecodable excluded,0,runs/revision_B/fresh_holdout/composition.json,json:exclusions>undecodable,x,"{:,.0f}"
+nPairs,pHash candidate pairs classified,487,runs/revision_B/fresh_holdout/duplicates/classification.csv,csv:pair|-|count,x,"{:,.0f}"
+nPairsDiff,pairs classified different,287,runs/revision_B/fresh_holdout/duplicates/classification.csv,csv:pair|classification=different|count,x,"{:,.0f}"
+nArtists,artists in holdout,"1,075",runs/revision_B/fresh_holdout/composition.json,json:artists>n_artists,x,"{:,.0f}"
+nAbsArt,artists absent from 43K train,39,runs/revision_B/fresh_holdout/composition.json,json:artists>n_artists_absent_from_43k_train,x,"{:,.0f}"
+nAbsWorks,artworks by absent artists,"1,245",runs/revision_B/fresh_holdout/composition.json,json:artists>n_artworks_by_absent_artists,x,"{:,.0f}"
+hamming,pHash Hamming threshold,8,runs/final_selection_v3.txt,re:Hamming <= (\d+) against every reference,x,"{:,.0f}"
+phashQC4,QC pairs reproduced at <=4,184,runs/final_selection_v3.txt,re:reproduces (\d+)/191 recorded QC pairs at <= 4,x,"{:,.0f}"
+phashQC8,QC pairs reproduced at <=8,190,runs/final_selection_v3.txt,re:and (\d+)/191 at <= 8,x,"{:,.0f}"
+phashQCn,QC pairs total,191,runs/final_selection_v3.txt,re:reproduces \d+/(\d+) recorded,x,"{:,.0f}"
+dryDup,val-train duplicates recovered in dry run,16,runs/final_selection_v3.txt,re:recovered (\d+)/16 confirmed,x,"{:,.0f}"
+nHashes,sha256 hashes pinned in final selection,193,derived,expr:v['nHashCode']+v['nHashData']+v['nHashCk']+v['nHashHold'],x,"{:,.0f}"
+nHashCode,code hashes,34,runs/final_selection_v3.txt,json:code_sha256>#len,x,"{:,.0f}"
+nHashData,data hashes,17,runs/final_selection_v3.txt,json:data_sha256>#len,x,"{:,.0f}"
+nHashCk,checkpoint hashes,135,runs/final_selection_v3.txt,json:checkpoint_sha256>#len,x,"{:,.0f}"
+nHashHold,holdout hashes,7,runs/final_selection_v3.txt,json:HOLDOUT>sha256>#len,x,"{:,.0f}"
+valRepro,max abs val-logit reproduction diff (holdout eval),1.4e-06,runs/final_eval_v3/per_seed.csv,csv:val_repro_max_abs_diff|-|max,x,{:.1e}
+nBoot,bootstrap resamples,"2,000",runs/final_selection_v3.txt,json:inference>n_boot,x,"{:,.0f}"
+margin,equivalence margin,0.005,runs/final_selection_v3.txt,json:hypotheses>0>margin,x,{:.3f}
+pmin,smallest bootstrap p,0.0005,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H1>p,x,{:.4f}
+nSeeds,seeds per model,5,runs/final_selection_v3.txt,json:seeds>#len,x,"{:,.0f}"
+H1d,H1 delta softCE,+0.0017,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H1>diff>softCE,x,{:+.4f}
+H1lo,H1 90% CI low,+0.0013,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H1>ci90_softCE>0,x,{:+.4f}
+H1hi,H1 90% CI high,+0.0021,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H1>ci90_softCE>1,x,{:+.4f}
+H1p,H1 p,0.0005,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H1>p,x,{:.4f}
+H1ph,H1 Holm p,0.0025,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H1>p_holm,x,{:.4f}
+H5d,H5 delta softCE,+0.0002,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H5>diff>softCE,x,{:+.4f}
+H5lo,H5 90% CI low,-0.0007,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H5>ci90_softCE>0,x,{:+.4f}
+H5hi,H5 90% CI high,+0.0011,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H5>ci90_softCE>1,x,{:+.4f}
+H5p,H5 p,0.0005,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H5>p,x,{:.4f}
+H5ph,H5 Holm p,0.0025,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H5>p_holm,x,{:.4f}
+H2d,H2 delta softCE,+0.0036,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H2>diff>softCE,x,{:+.4f}
+H2lo,H2 95% CI low,+0.0024,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H2>ci95>softCE>0,x,{:+.4f}
+H2hi,H2 95% CI high,+0.0047,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H2>ci95>softCE>1,x,{:+.4f}
+H2p,H2 p,1.0000,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H2>p,x,{:.4f}
+H2ph,H2 Holm p,1.0000,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H2>p_holm,x,{:.4f}
+H3d,H3 delta softCE,-0.0023,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H3>diff>softCE,x,{:+.4f}
+H3lo,H3 95% CI low,-0.0034,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H3>ci95>softCE>0,x,{:+.4f}
+H3hi,H3 95% CI high,-0.0013,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H3>ci95>softCE>1,x,{:+.4f}
+H3p,H3 p,1.0000,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H3>p,x,{:.4f}
+H3ph,H3 Holm p,1.0000,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H3>p_holm,x,{:.4f}
+H4d,H4 delta softCE,+0.0019,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H4>diff>softCE,x,{:+.4f}
+H4lo,H4 95% CI low,+0.0011,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H4>ci95>softCE>0,x,{:+.4f}
+H4hi,H4 95% CI high,+0.0027,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H4>ci95>softCE>1,x,{:+.4f}
+H4p,H4 p,0.0005,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H4>p,x,{:.4f}
+H4ph,H4 Holm p,0.0025,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H4>p_holm,x,{:.4f}
+H3mf,H3 delta macro-F1,-0.0026,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H3>diff>macro-F1,x,{:+.4f}
+H3mflo,H3 macro-F1 CI low,-0.0066,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H3>ci95>macro-F1>0,x,{:+.4f}
+H3mfhi,H3 macro-F1 CI high,+0.0014,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H3>ci95>macro-F1>1,x,{:+.4f}
+H3pmf,H3 p macro-F1,0.8911,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H3>p_macroF1,x,{:.4f}
+H4mf,H4 delta macro-F1,+0.0176,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H4>diff>macro-F1,x,{:+.4f}
+H4mflo,H4 macro-F1 CI low,+0.0127,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H4>ci95>macro-F1>0,x,{:+.4f}
+H4mfhi,H4 macro-F1 CI high,+0.0230,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H4>ci95>macro-F1>1,x,{:+.4f}
+H4pmf,H4 p macro-F1,0.0005,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H4>p_macroF1,x,{:.4f}
+H3pmfthree,H3 p macro-F1 (3 dp),0.891,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H3>p_macroF1,x,{:.3f}
+H1mf,H1 delta macro-F1,+0.0012,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H1>diff>macro-F1,x,{:+.4f}
+H5mf,H5 delta macro-F1,-0.0049,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H5>diff>macro-F1,x,{:+.4f}
+H5mflo,H5 macro-F1 CI low,-0.0092,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H5>ci95>macro-F1>0,x,{:+.4f}
+H5mfhi,H5 macro-F1 CI high,-0.0007,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H5>ci95>macro-F1>1,x,{:+.4f}
+H4neg,H4 delta neg-sentiment F1,+0.0290,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H4>diff>neg-sentiment F1,x,{:+.4f}
+H4mfpts,H4 macro-F1 gain in points,1.8,derived,expr:100*v['H4mf'],x,{:.1f}
+cer1,R1 holdout softCE,1.8357,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>R1>metrics>softCE,x,{:.4f}
+mfr1,R1 holdout macro-F1,0.3607,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>R1>metrics>macro-F1,x,{:.4f}
+sdcer1,R1 holdout softCE seed SD,0.0067,runs/final_eval_v3/results.json,json:seed_variability>R1>softCE>1,x,{:.4f}
+cenoattr,NO_ATTR holdout softCE,1.8374,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>NO_ATTR>metrics>softCE,x,{:.4f}
+mfnoattr,NO_ATTR holdout macro-F1,0.3620,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>NO_ATTR>metrics>macro-F1,x,{:.4f}
+sdcenoattr,NO_ATTR holdout softCE seed SD,0.0061,runs/final_eval_v3/results.json,json:seed_variability>NO_ATTR>softCE>1,x,{:.4f}
+ceagfonly,AGF_ONLY holdout softCE,1.8393,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>AGF_ONLY>metrics>softCE,x,{:.4f}
+mfagfonly,AGF_ONLY holdout macro-F1,0.3624,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>AGF_ONLY>metrics>macro-F1,x,{:.4f}
+sdceagfonly,AGF_ONLY holdout softCE seed SD,0.0005,runs/final_eval_v3/results.json,json:seed_variability>AGF_ONLY>softCE>1,x,{:.4f}
+cenoecsa,NO_ECSA holdout softCE,1.8380,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>NO_ECSA>metrics>softCE,x,{:.4f}
+mfnoecsa,NO_ECSA holdout macro-F1,0.3633,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>NO_ECSA>metrics>macro-F1,x,{:.4f}
+sdcenoecsa,NO_ECSA holdout softCE seed SD,0.0019,runs/final_eval_v3/results.json,json:seed_variability>NO_ECSA>softCE>1,x,{:.4f}
+ceweighted,WEIGHTED holdout softCE,1.8376,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>WEIGHTED>metrics>softCE,x,{:.4f}
+mfweighted,WEIGHTED holdout macro-F1,0.3783,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>WEIGHTED>metrics>macro-F1,x,{:.4f}
+sdceweighted,WEIGHTED holdout softCE seed SD,0.0048,runs/final_eval_v3/results.json,json:seed_variability>WEIGHTED>softCE>1,x,{:.4f}
+ceprobe,PROBE holdout softCE,1.8359,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>PROBE>metrics>softCE,x,{:.4f}
+mfprobe,PROBE holdout macro-F1,0.3558,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>PROBE>metrics>macro-F1,x,{:.4f}
+sdceprobe,PROBE holdout softCE seed SD,0.0000,runs/final_eval_v3/results.json,json:seed_variability>PROBE>softCE>1,x,{:.4f}
+cemlp,MLP holdout softCE,1.8363,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>MLP>metrics>softCE,x,{:.4f}
+mfmlp,MLP holdout macro-F1,0.3599,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>MLP>metrics>macro-F1,x,{:.4f}
+sdcemlp,MLP holdout softCE seed SD,0.0004,runs/final_eval_v3/results.json,json:seed_variability>MLP>softCE>1,x,{:.4f}
+cer3,R3 holdout softCE,1.8449,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>R3>metrics>softCE,x,{:.4f}
+mfr3,R3 holdout macro-F1,0.3695,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>R3>metrics>macro-F1,x,{:.4f}
+sdcer3,R3 holdout softCE seed SD,0.0020,runs/final_eval_v3/results.json,json:seed_variability>R3>softCE>1,x,{:.4f}
+cer3mf1,R3_MF1 holdout softCE,1.8527,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>R3_MF1>metrics>softCE,x,{:.4f}
+mfr3mf1,R3_MF1 holdout macro-F1,0.3741,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>R3_MF1>metrics>macro-F1,x,{:.4f}
+sdcer3mf1,R3_MF1 holdout softCE seed SD,0.0047,runs/final_eval_v3/results.json,json:seed_variability>R3_MF1>softCE>1,x,{:.4f}
+klrone,R1 holdout KL,0.7249,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>R1>metrics>KL,x,{:.4f}
+negrone,R1 neg-sentiment F1,0.6072,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>R1>metrics>neg-sentiment F1,x,{:.4f}
+negweighted,WEIGHTED neg-sentiment F1,0.6362,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>WEIGHTED>metrics>neg-sentiment F1,x,{:.4f}
+apr1,R1 anger+fear AP,0.4522,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>models>R1>metrics>mean anger+fear AP,x,{:.4f}
+sdmfr1,R1 macro-F1 seed SD,0.0043,runs/final_eval_v3/results.json,json:seed_variability>R1>macro-F1>1,x,{:.4f}
+sdceprobeE,probe softCE seed SD (sci),1.8e-05,runs/final_eval_v3/results.json,json:seed_variability>PROBE>softCE>1,x,{:.1e}
+parr1,R1 trainable params,"762,249",runs/final_selection_v3.txt,json:models>R1>trainable_parameters,x,"{:,.0f}"
+parnoattr,NO_ATTR trainable params,"561,545",runs/final_selection_v3.txt,json:models>NO_ATTR>trainable_parameters,x,"{:,.0f}"
+paragfonly,AGF_ONLY trainable params,"149,385",runs/final_selection_v3.txt,json:models>AGF_ONLY>trainable_parameters,x,"{:,.0f}"
+parnoecsa,NO_ECSA trainable params,"350,089",runs/final_selection_v3.txt,json:models>NO_ECSA>trainable_parameters,x,"{:,.0f}"
+parweighted,WEIGHTED trainable params,"762,249",runs/final_selection_v3.txt,json:models>WEIGHTED>trainable_parameters,x,"{:,.0f}"
+parprobe,PROBE trainable params,"6,921",runs/final_selection_v3.txt,json:models>PROBE>trainable_parameters,x,"{:,.0f}"
+parmlp,MLP trainable params,"561,725",runs/final_selection_v3.txt,json:models>MLP>trainable_parameters,x,"{:,.0f}"
+parr3,R3 trainable params,"763,410",runs/final_selection_v3.txt,json:models>R3>trainable_parameters,x,"{:,.0f}"
+parr3mf1,R3_MF1 trainable params,"763,410",runs/final_selection_v3.txt,json:models>R3_MF1>trainable_parameters,x,"{:,.0f}"
+parratio,R1/probe parameter ratio,110,derived,expr:v['parr1']/v['parprobe'],x,{:.0f}
+clipParams,frozen CLIP L/14@336 parameters,"427,944,192",runs/revision_A/t5_params.md,"re:openai/clip-vit-large-patch14-336 \| 1 \| ([\d,]+)",x,"{:,.0f}"
+sdRatio,holdout/val seed SD ratio R1 softCE,3.4,derived,expr:v['sdcer1']/v['valsdr1'],x,{:.1f}
+valsdr1,R1 val softCE seed SD,0.0019,runs/revision_B/s1_val_per_seed.csv,csv:softCE|condition=R1|std,x,{:.4f}
+ensr1,R1 ensemble softCE,1.8312,runs/final_eval_v3/results.json,"json:primary>ensemble (secondary, descriptive)>models>R1>metrics>softCE",x,{:.4f}
+ensprobe,PROBE ensemble softCE,1.8359,runs/final_eval_v3/results.json,"json:primary>ensemble (secondary, descriptive)>models>PROBE>metrics>softCE",x,{:.4f}
+ensweighted,WEIGHTED ensemble softCE,1.8309,runs/final_eval_v3/results.json,"json:primary>ensemble (secondary, descriptive)>models>WEIGHTED>metrics>softCE",x,{:.4f}
+ensr3,R3 ensemble softCE,1.8312,runs/final_eval_v3/results.json,"json:primary>ensemble (secondary, descriptive)>models>R3>metrics>softCE",x,{:.4f}
+ensno_attr,NO_ATTR ensemble softCE,1.8308,runs/final_eval_v3/results.json,"json:primary>ensemble (secondary, descriptive)>models>NO_ATTR>metrics>softCE",x,{:.4f}
+ensgainr1,R1 ensembling gain,0.0045,derived,expr:v['cer1']-v['ensr1'],x,{:.4f}
+ensH5d,ensemble H5 delta,+0.0047,runs/final_eval_v3/results.json,"json:primary>ensemble (secondary, descriptive)>hypotheses>H5>diff>softCE",x,{:+.4f}
+ensH5lo,ensemble H5 CI low,+0.0036,runs/final_eval_v3/results.json,"json:primary>ensemble (secondary, descriptive)>hypotheses>H5>ci95>softCE>0",x,{:+.4f}
+ensH5hi,ensemble H5 CI high,+0.0058,runs/final_eval_v3/results.json,"json:primary>ensemble (secondary, descriptive)>hypotheses>H5>ci95>softCE>1",x,{:+.4f}
+ensH1d,ensemble H1 delta,-0.0004,runs/final_eval_v3/results.json,"json:primary>ensemble (secondary, descriptive)>hypotheses>H1>diff>softCE",x,{:+.4f}
+ensH4d,ensemble H4 delta softCE,-0.0003,runs/final_eval_v3/results.json,"json:primary>ensemble (secondary, descriptive)>hypotheses>H4>diff>softCE",x,{:+.4f}
+ensH4mf,ensemble H4 delta macro-F1,+0.0191,runs/final_eval_v3/results.json,"json:primary>ensemble (secondary, descriptive)>hypotheses>H4>diff>macro-F1",x,{:+.4f}
+ensmfr3,R3 ensemble macro-F1,0.3819,runs/final_eval_v3/results.json,"json:primary>ensemble (secondary, descriptive)>models>R3>metrics>macro-F1",x,{:.4f}
+ensmfr1,R1 ensemble macro-F1,0.3630,runs/final_eval_v3/results.json,"json:primary>ensemble (secondary, descriptive)>models>R1>metrics>macro-F1",x,{:.4f}
+ceur1,R1 softCE unique-top,1.7813,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:softCE unique-top|model=R1|mean,x,{:.4f}
+cetr1,R1 softCE tied,1.9890,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:softCE tied|model=R1|mean,x,{:.4f}
+ceuw,WEIGHTED softCE unique-top,1.7867,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:softCE unique-top|model=WEIGHTED|mean,x,{:.4f}
+cetw,WEIGHTED softCE tied,1.9812,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:softCE tied|model=WEIGHTED|mean,x,{:.4f}
+entU,entropy floor unique-top,1.0587,derived,expr:v['ceur1']-v['klur1'],x,{:.4f}
+klur1,R1 KL unique-top,0.7226,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:KL unique-top|model=R1|mean,x,{:.4f}
+entT,entropy floor tied,1.2575,derived,expr:v['cetr1']-v['kltr1'],x,{:.4f}
+kltr1,R1 KL tied,0.7315,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:KL tied|model=R1|mean,x,{:.4f}
+dWu,weighted - R1 softCE unique-top,+0.0054,derived,expr:v['ceuw']-v['ceur1'],x,{:+.4f}
+dWt,weighted - R1 softCE tied,-0.0079,derived,expr:v['cetw']-v['cetr1'],x,{:+.4f}
+angf1r1,R1 anger F1,0.000,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 anger|model=R1|mean,x,{:.3f}
+angf1w,WEIGHTED anger F1,0.049,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 anger|model=WEIGHTED|mean,x,{:.3f}
+angf1r3,R3 anger F1,0.019,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 anger|model=R3|mean,x,{:.3f}
+angf1r3mf,R3_MF1 anger F1,0.061,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 anger|model=R3_MF1|mean,x,{:.3f}
+angf1pr,PROBE anger F1,0.000,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 anger|model=PROBE|mean,x,{:.3f}
+disf1r1,R1 disgust F1,0.199,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 disgust|model=R1|mean,x,{:.3f}
+conf1r1,R1 contentment F1,0.687,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 contentment|model=R1|mean,x,{:.3f}
+exf1r1,R1 excitement F1,0.220,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 excitement|model=R1|mean,x,{:.3f}
+disf1w,WEIGHTED disgust F1,0.238,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 disgust|model=WEIGHTED|mean,x,{:.3f}
+conf1w,WEIGHTED contentment F1,0.688,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 contentment|model=WEIGHTED|mean,x,{:.3f}
+exf1w,WEIGHTED excitement F1,0.269,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 excitement|model=WEIGHTED|mean,x,{:.3f}
+disf1r3,R3 disgust F1,0.248,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 disgust|model=R3|mean,x,{:.3f}
+conf1r3,R3 contentment F1,0.682,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 contentment|model=R3|mean,x,{:.3f}
+exf1r3,R3 excitement F1,0.262,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 excitement|model=R3|mean,x,{:.3f}
+disf1pr,PROBE disgust F1,0.174,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 disgust|model=PROBE|mean,x,{:.3f}
+conf1pr,PROBE contentment F1,0.687,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 contentment|model=PROBE|mean,x,{:.3f}
+exf1pr,PROBE excitement F1,0.226,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 excitement|model=PROBE|mean,x,{:.3f}
+fearf1r1,R1 fear F1,0.515,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:F1 fear|model=R1|mean,x,{:.3f}
+aurocr1,R1 anger AUROC,0.736,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:anger AUROC|model=R1|mean,x,{:.3f}
+aurocw,WEIGHTED anger AUROC,0.734,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:anger AUROC|model=WEIGHTED|mean,x,{:.3f}
+balr1,R1 balanced accuracy,0.343,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:balAcc|model=R1|mean,x,{:.3f}
+balw,weighted balanced accuracy,0.368,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:balAcc|model=WEIGHTED|mean,x,{:.3f}
+accr1,R1 accuracy,0.529,runs/final_eval_v3_posthoc/posthoc_per_seed.csv,csv:acc|model=R1|mean,x,{:.3f}
+nAngHold,holdout unique-top anger,98,runs/revision_B/fresh_holdout/composition.json,json:holdout>unique_top_counts>anger,x,"{:,.0f}"
+pctAngHold,holdout anger share of unique-top %,0.44,runs/revision_B/fresh_holdout/composition.json,json:holdout>unique_top_share>anger,100*x,{:.2f}
+angShareHold,holdout mean anger vote share,0.017,runs/revision_B/fresh_holdout/composition.json,json:holdout>mean_vote_share>anger,x,{:.3f}
+nConHold,holdout unique-top contentment,"8,245",runs/revision_B/fresh_holdout/composition.json,json:holdout>unique_top_counts>contentment,x,"{:,.0f}"
+nDisHold,holdout unique-top disgust,778,runs/revision_B/fresh_holdout/composition.json,json:holdout>unique_top_counts>disgust,x,"{:,.0f}"
+angUniq43,43K train anger unique plurality,119,runs/final_eval/analysis/anger_analysis.md,"re:unique plurality: \*\*([\d,]+)\*\*",x,"{:,.0f}"
+angUniq43pct,43K train anger unique plurality %,0.28,runs/final_eval/analysis/anger_analysis.md,"re:unique plurality: \*\*[\d,]+\*\* \(([\d.]+)%\)",x,{:.2f}
+angTie43,43K anger tied for top,510,runs/final_eval/analysis/anger_analysis.md,"re:anger tied for the top: ([\d,]+)",x,"{:,.0f}"
+angGe1,43K artworks >=1 anger vote,"2,769",runs/final_eval/analysis/anger_analysis.md,"re:≥1 anger vote: ([\d,]+)",x,"{:,.0f}"
+angGe1pct,43K >=1 anger vote %,6.4,runs/final_eval/analysis/anger_analysis.md,"re:≥1 anger vote: [\d,]+ \(([\d.]+)%\)",x,{:.1f}
+angShare,mean anger share among >=1,0.198,runs/final_eval/analysis/anger_analysis.md,re:mean anger share among them: \*\*([\d.]+)\*\*,x,{:.3f}
+angGe2,43K >=2 anger votes,320,runs/final_eval/analysis/anger_analysis.md,"re:≥2 anger votes: ([\d,]+)",x,"{:,.0f}"
+angWinPct,anger wins among >=2 (%),37.2,runs/final_eval/analysis/anger_analysis.md,re:\| anger \| \d+ \| ([\d.]+)% \|,x,{:.1f}
+angTiePct,tie among >=2 (%),32.2,runs/final_eval/analysis/anger_analysis.md,re:\| tie \| \d+ \| ([\d.]+)% \|,x,{:.1f}
+votesPerArt,"mean votes per artwork, holdout",5.66,runs/revision_B/fresh_holdout/composition.json,json:holdout>mean_votes_per_artwork,x,{:.2f}
+angTest,earlier test unique-top anger,14,runs/final_eval/analysis/anger_analysis.md,re:#### Test.*?unique plurality: \*\*(\d+)\*\*,x,"{:,.0f}"
+angRankR1,R1 ranks anger first on test anger artworks,0,runs/final_eval/analysis/anger_analysis.md,re:\| R1 \| (\d+) \| \d+ \| \d+ \| \d+ \| fear,x,"{:,.0f}"
+prior43ang,43K train mean anger share,0.013,runs/final_eval_v3_posthoc/baselines/summary.json,json:prior_43k_train>anger,x,{:.3f}
+wAng,class weight anger,1.788,runs/revision_B/step1/weighted_s42/config.json,json:class_weights>4,x,{:.3f}
+wCon,class weight contentment,0.820,runs/revision_B/step1/weighted_s42/config.json,json:class_weights>2,x,{:.3f}
+v2angEnr,v2 anger enrichment,1.62,runs/revision_B/v2_inclusion_rates.csv,csv:v2 enrich vs ArtEmis|stratum=anger|first,x,{:.2f}
+v2disEnr,v2 disgust enrichment,1.64,runs/revision_B/v2_inclusion_rates.csv,csv:v2 enrich vs ArtEmis|stratum=disgust|first,x,{:.2f}
+v1v2shared,v1/v2 shared artworks,"18,617",runs/revision_A/subset_construction.md,"re:v1 and v2 share ([\d,]+) of 20,000",x,"{:,.0f}"
+v1v2train,v1/v2 shared train artworks,"9,137",runs/revision_A/subset_construction.md,"re:but only ([\d,]+) of their 14,000 train",x,"{:,.0f}"
+n43k,43K train artworks,"43,012",runs/revision_A/t6_class_distributions.csv,csv:artworks|split=43K train|first,x,"{:,.0f}"
+nVal,validation artworks,"3,000",runs/revision_A/t6_class_distributions.csv,csv:artworks|split=v2 val = eval val|first,x,"{:,.0f}"
+nTest,earlier test artworks,"2,999",runs/revision_A/t6_class_distributions.csv,csv:artworks|split=eval test (43K build)|first,x,"{:,.0f}"
+nP14,paper 14K train artworks,"14,000",runs/revision_A/t6_class_distributions.csv,csv:artworks|split=v2 train = paper 14K|first,x,"{:,.0f}"
+nTestU,earlier test unique-top,"2,246",runs/revision_A/t6_class_distributions.csv,csv:unique-top|split=eval test (43K build)|first,x,"{:,.0f}"
+testDupN,earlier test confirmed duplicates,15,runs/revision_B/duplicates/classification.csv,"csv:eval_side|eval_side_splits=test&classification=same artwork, different reproduction|nunique",x,"{:,.0f}"
+valcer1,R1 val softCE,1.7547,runs/revision_B/s1_val_per_seed.csv,csv:softCE|condition=R1|mean,x,{:.4f}
+vdnoattr,val delta softCE no_attr,-0.0008,runs/revision_B/s1_paired_diff.csv,csv:mean_diff|condition=no_attr&metric=softCE|first,x,{:+.4f}
+vdnoecsa,val delta softCE no_ecsa,-0.0018,runs/revision_B/s1_paired_diff.csv,csv:mean_diff|condition=no_ecsa&metric=softCE|first,x,{:+.4f}
+vdw,val delta softCE weighted,+0.0038,runs/revision_B/s1_paired_diff.csv,csv:mean_diff|condition=weighted&metric=softCE|first,x,{:+.4f}
+vdprobeS,val delta softCE probe,+0.0225,runs/revision_B/s1_paired_diff.csv,csv:mean_diff|condition=probe&metric=softCE|first,x,{:+.4f}
+vdbfive,val delta softCE B5,-0.0012,runs/revision_B/s1_paired_diff.csv,csv:mean_diff|condition=B5&metric=softCE|first,x,{:+.4f}
+vdnoagf,val delta softCE no_agf,+0.0027,runs/revision_B/s1_paired_diff.csv,csv:mean_diff|condition=no_agf&metric=softCE|first,x,{:+.4f}
+vdcrop,val delta softCE crop,-0.0001,runs/revision_B/s1_paired_diff.csv,csv:mean_diff|condition=crop&metric=softCE|first,x,{:+.4f}
+vdnonum,val delta softCE no_num,-0.0002,runs/revision_B/s1_paired_diff.csv,csv:mean_diff|condition=no_num&metric=softCE|first,x,{:+.4f}
+vdnotext,val delta softCE no_text,+0.0001,runs/revision_B/s1_paired_diff.csv,csv:mean_diff|condition=no_text&metric=softCE|first,x,{:+.4f}
+vdecsalo,val delta no_ecsa CI low,-0.0036,runs/revision_B/s1_paired_diff.csv,csv:ci_lo|condition=no_ecsa&metric=softCE|first,x,{:+.4f}
+vdecsahi,val delta no_ecsa CI high,+0.0000,runs/revision_B/s1_paired_diff.csv,csv:ci_hi|condition=no_ecsa&metric=softCE|first,x,{:+.4f}
+vdecsamf,val delta no_ecsa macro-F1,-0.0164,runs/revision_B/s1_paired_diff.csv,csv:mean_diff|condition=no_ecsa&metric=macro-F1|first,x,{:+.4f}
+vdwmf,val delta weighted macro-F1,+0.0163,runs/revision_B/s1_paired_diff.csv,csv:mean_diff|condition=weighted&metric=macro-F1|first,x,{:+.4f}
+vdagf,val delta AGF-only softCE,-0.0035,derived,expr:v['valceagf']-v['valcer1b'],x,{:+.4f}
+valceagf,AGF-only val softCE,1.7513,runs/revision_B/s1b_val_per_seed.csv,csv:softCE|condition=agf_only|mean,x,{:.4f}
+valcer1b,R1 val softCE (s1b),1.7547,runs/revision_B/s1b_val_per_seed.csv,csv:softCE|condition=R1|mean,x,{:.4f}
+vdprobe,val delta probe own budget,+0.0007,derived,expr:v['valceprobe']-v['valcer1b'],x,{:+.4f}
+valceprobe,probe own-budget val softCE,1.7555,runs/revision_B/s1b_val_per_seed.csv,csv:softCE|condition=probe100_lr1e-3|mean,x,{:.4f}
+vdmlp,val delta MLP,-0.0009,derived,expr:v['valcemlp']-v['valcer1b'],x,{:+.4f}
+valcemlp,MLP val softCE,1.7539,runs/revision_B/s1b_val_per_seed.csv,csv:softCE|condition=mlp|mean,x,{:.4f}
+valcer3,R3 val softCE (pre-registered),1.7694,runs/final_selection_v3.txt,json:val_mean_used_to_form_hypotheses>R3>softCE,x,{:.4f}
+valmfr1,R1 val macro-F1,0.3576,runs/revision_B/s1_val_per_seed.csv,csv:macro-F1|condition=R1|mean,x,{:.4f}
+parB5,B5 params,"402,953",runs/revision_B/s1_val_per_seed.csv,csv:params|condition=B5|first,x,"{:,.0f}"
+probeEp,probe selected epoch mean,41.0,runs/revision_B/s1b_val_per_seed.csv,csv:epoch|condition=probe100_lr1e-3|mean,x,{:.1f}
+r1Ep,R1 selected epoch mean,3.6,runs/revision_B/s1_val_per_seed.csv,csv:epoch|condition=R1|mean,x,{:.1f}
+hdagf,holdout AGF-only - R1 (same as H2),+0.0036,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H2>diff>softCE,x,{:+.4f}
+hdecsa,holdout no-ECSA - R1,+0.0023,runs/final_eval_v3/results.json,json:primary>per_seed_mean (PRIMARY contrast)>hypotheses>H3>diff>softCE,-x,{:+.4f}
+psR,p* log-shift Pearson mean,0.87,paper/posthoc/out/pstar.json,json:mean_over_seeds>pearson_logshift,x,{:.2f}
+psR42,p* Pearson seed 42,0.998,paper/posthoc/out/pstar.json,json:per_seed>0>pearson_logshift,x,{:.3f}
+psR43,p* Pearson seed 43,0.998,paper/posthoc/out/pstar.json,json:per_seed>1>pearson_logshift,x,{:.3f}
+psR44,p* Pearson seed 44,0.998,paper/posthoc/out/pstar.json,json:per_seed>2>pearson_logshift,x,{:.3f}
+psR45,p* Pearson seed 45,0.59,paper/posthoc/out/pstar.json,json:per_seed>3>pearson_logshift,x,{:.2f}
+psR46,p* Pearson seed 46,0.75,paper/posthoc/out/pstar.json,json:per_seed>4>pearson_logshift,x,{:.2f}
+psErrP,mass error vs p*,0.0076,paper/posthoc/out/pstar.json,json:mean_over_seeds>mean_abs_mass_err_weighted_vs_pstar,x,{:.4f}
+psErrY,mass error vs y,0.0114,paper/posthoc/out/pstar.json,json:mean_over_seeds>mean_abs_mass_err_weighted_vs_y,x,{:.4f}
+psKL,softCE cost of exact optimum,0.0082,paper/posthoc/out/pstar.json,json:softCE_cost_of_exact_optimum_KL_y_pstar,x,{:.4f}
+psDce,observed val delta softCE weighted - R1,+0.0038,paper/posthoc/out/pstar.json,json:mean_over_seeds>delta_softCE_weighted_minus_R1,x,{:+.4f}
+psNval,validation n for p*,"3,000",paper/posthoc/out/pstar.json,json:n_val,x,"{:,.0f}"
+psAngPred,predicted anger log-shift (p*),0.39,paper/posthoc/out/pstar.json,json:class_mass_mean_over_seeds>4>logshift_pred,x,{:.2f}
+psAngObs,observed anger log-shift,0.54,paper/posthoc/out/pstar.json,json:class_mass_mean_over_seeds>4>logshift_obs,x,{:.2f}
+blConst,constant predictor holdout softCE,2.0539,runs/final_eval_v3_posthoc/baselines/summary.json,json:CONST>softCE>0,x,{:.4f}
+blConstKL,constant predictor KL,0.9431,runs/final_eval_v3_posthoc/baselines/summary.json,json:CONST>KL>0,x,{:.4f}
+blConstMF,constant predictor macro-F1,0.0599,runs/final_eval_v3_posthoc/baselines/summary.json,json:CONST>macro-F1>0,x,{:.4f}
+blB5,B5 holdout softCE,1.8344,runs/final_eval_v3_posthoc/baselines/summary.json,json:B5>softCE>0,x,{:.4f}
+blB5sd,B5 holdout softCE SD,0.0016,runs/final_eval_v3_posthoc/baselines/summary.json,json:B5>softCE>1,x,{:.4f}
+blB5mf,B5 holdout macro-F1,0.3612,runs/final_eval_v3_posthoc/baselines/summary.json,json:B5>macro-F1>0,x,{:.4f}
+blB5d,B5 - R1 holdout softCE,-0.0012,derived,expr:v['blB5']-v['cer1'],x,{:+.4f}
+blConstGap,constant - R1 softCE,0.2182,derived,expr:v['blConst']-v['cer1'],x,{:.4f}
+blB5repro,B5 val reproduction max diff,0,runs/final_eval_v3_posthoc/baselines/baselines_per_seed.csv,csv:val_repro_max_abs_diff|model=B5|max,x,{:.0f}
+e3d,backbone effect softCE(T) L14 R1 - B32 R1,-0.0418,runs/final_eval_v2/bootstrap.json,json:(b) L/14 R1 − B/32 R1>softCE(T)>diff,x,{:+.4f}
+e3lo,backbone effect CI low,-0.0489,runs/final_eval_v2/bootstrap.json,json:(b) L/14 R1 − B/32 R1>softCE(T)>ci>0,x,{:+.4f}
+e3hi,backbone effect CI high,-0.0350,runs/final_eval_v2/bootstrap.json,json:(b) L/14 R1 − B/32 R1>softCE(T)>ci>1,x,{:+.4f}
+e3mf,backbone effect macro-F1,+0.0290,runs/final_eval_v2/bootstrap.json,json:(b) L/14 R1 − B/32 R1>macro-F1>diff,x,{:+.4f}
+e2mf,data effect macro-F1 R1 - R0n,-0.0013,runs/final_eval/baseline_test/bootstrap.json,json:macro-F1>diff,x,{:+.4f}
+e2mflo,data effect CI low,-0.0190,runs/final_eval/baseline_test/bootstrap.json,json:macro-F1>ci>0,x,{:+.4f}
+e2mfhi,data effect CI high,+0.0166,runs/final_eval/baseline_test/bootstrap.json,json:macro-F1>ci>1,x,{:+.4f}
+e2ceR0n,R0n test softCE(T),1.8472,runs/final_eval/baseline_test/per_seed.csv,csv:softCE(T)|run=R0n|mean,x,{:.4f}
+e2ceR1,B32 R1 test softCE(T),1.8225,runs/final_eval/baseline_test/per_seed.csv,csv:softCE(T)|run=R1|mean,x,{:.4f}
+e1mfR1,B32 R1 test macro-F1,0.3249,runs/final_eval/test_per_seed.csv,csv:macro_f1|run=R1|mean,x,{:.4f}
+e1mfR4b,R4b test macro-F1,0.3366,runs/final_eval/test_per_seed.csv,csv:macro_f1|run=R4b|mean,x,{:.4f}
+e1ceR4b,R4b test softCE(T),1.8360,runs/final_eval/test_per_seed.csv,csv:softCE(T)|run=R4b|mean,x,{:.4f}
+e1mfR0,paper checkpoint macro-F1,0.3078,runs/final_eval/test_per_seed.csv,csv:macro_f1|run=R0|first,x,{:.4f}
+e3mfL14,L14 R1 test macro-F1,0.3687,runs/final_eval_v2/test_per_seed.csv,csv:macro-F1|model=L14_R1&kind=raw|mean,x,{:.4f}
+e3ceL14,L14 R1 test softCE(T),1.7761,runs/final_eval_v2/test_per_seed.csv,csv:softCE(T)|model=L14_R1&kind=raw|mean,x,{:.4f}
+dedupL14full,"L14 R1 raw test macro-F1, full",0.3687,runs/revision_B/s0_dedup_per_seed.csv,csv:macro-F1|set=full&model=L14_R1&kind=raw|mean,x,{:.4f}
+dedupL14ded,"L14 R1 raw test macro-F1, dedup",0.3683,runs/revision_B/s0_dedup_per_seed.csv,csv:macro-F1|set=dedup&model=L14_R1&kind=raw|mean,x,{:.4f}
+dedupD,"dedup - full macro-F1, L14 R1",-0.0004,derived,expr:v['dedupL14ded']-v['dedupL14full'],x,{:+.4f}
+s2gap,artist-held-out softCE gap,+0.0697,runs/revision_B/s2_gap.csv,csv:gap|metric=softCE|first,x,{:+.4f}
+s2lo,gap CI low,+0.0068,runs/revision_B/s2_gap.csv,csv:ci_lo|metric=softCE|first,x,{:+.4f}
+s2hi,gap CI high,+0.1321,runs/revision_B/s2_gap.csv,csv:ci_hi|metric=softCE|first,x,{:+.4f}
+s2mf,artist gap macro-F1,+0.0511,runs/revision_B/s2_gap.csv,csv:gap|metric=macro-F1|first,x,{:+.4f}
+s2nArt,unseen artists,107,runs/revision_B/s2_artist_holdout.md,"re:holdout_unseen \| [\d,]+ \| (\d+) \|",x,"{:,.0f}"
+s2nWorks,unseen-artist artworks,"4,207",runs/revision_B/s2_artist_holdout.md,"re:holdout_unseen \| ([\d,]+) \|",x,"{:,.0f}"
+s2train,artist split training artworks,"32,868",runs/revision_B/s2_artist_holdout.md,"re:Training: ([\d,]+) artworks",x,"{:,.0f}"
+abscer1,R1 softCE absent artists,1.7863,runs/final_eval_v3/results.json,json:secondary>per_seed_mean (PRIMARY contrast)>models>R1>metrics>softCE,x,{:.4f}
+absH5,H5 delta absent artists,-0.0013,runs/final_eval_v3/results.json,json:secondary>per_seed_mean (PRIMARY contrast)>hypotheses>H5>diff>softCE,x,{:+.4f}
+absH1,H1 delta absent artists,+0.0000,runs/final_eval_v3/results.json,json:secondary>per_seed_mean (PRIMARY contrast)>hypotheses>H1>diff>softCE,x,{:+.4f}
+absNU,absent-artist unique-top,929,runs/final_eval_v3/results.json,json:secondary>n_unique_top,x,"{:,.0f}"
+nAttr,number of attributes,28,runs/revision_A/feature_spec.md,re:## 2\. The (\d+) attributes,x,"{:,.0f}"
+nSent,number of sentences,27,runs/revision_A/feature_spec.md,re:`describe\(\)`: the (\d+) sentences,x,"{:,.0f}"
+nSentAttr,attributes used by describe,4,runs/revision_A/feature_spec.md,re:uses \*\*only (\d+) of the 28,x,"{:,.0f}"
+dimG,global dim,768,runs/revision_B/step1/R1_s42/config.json,json:dims>visual_dim,x,"{:,.0f}"
+dimP,patch dim,"1,024",runs/revision_B/step1/R1_s42/config.json,json:dims>patch_dim,x,"{:,.0f}"
+hid,hidden width,128,runs/revision_B/step1/R1_s42/config.json,json:architecture>hidden,x,"{:,.0f}"
+lr,learning rate,0.0003,runs/revision_B/step1/R1_s42/config.json,json:lr,x,{:.4f}
+wd,weight decay,0.01,runs/revision_B/step1/R1_s42/config.json,json:weight_decay,x,{:.2f}
+ep,epochs,20,runs/revision_B/step1/R1_s42/config.json,json:epochs,x,"{:,.0f}"
+bs,batch size,32,runs/revision_B/step1/R1_s42/config.json,json:batch_size,x,"{:,.0f}"
+pat,patience,5,runs/revision_B/step1/R1_s42/config.json,json:patience,x,"{:,.0f}"
+probeEpMax,probe max epochs,100,runs/revision_B/step1/probe100_lr1e-3_s42/config.json,json:epochs,x,"{:,.0f}"
+probePat,probe patience,10,runs/revision_B/step1/probe100_lr1e-3_s42/config.json,json:patience,x,"{:,.0f}"
+probeLr,probe lr,0.001,runs/revision_B/step1/probe100_lr1e-3_s42/config.json,json:lr,x,{:.3f}
+wPow,class weight power,0.25,runs/revision_B/code/train_abl.py,"re:bounded_vote_weights\(counts, power=(\.\d+)",x,{:.2f}
+wMin,class weight min,0.5,runs/revision_B/code/train_abl.py,"re:power=\.25, minimum=(\.5), maximum",x,{:.1f}
+wMax,class weight max,2.0,runs/revision_B/code/train_abl.py,"re:minimum=\.5, maximum=(2)\.\)",x,{:.1f}
+lamP,presence loss weight,0.3,runs/revision_B/step1/R3_s42/config.json,json:lambda_present,x,{:.1f}
+edgeT,edge threshold,0.08,runs/revision_A/feature_spec.md,re:edge = sqrt\(dx² \+ dy²\) > ([\d.]+),x,{:.2f}
+imgRes,attribute image resolution,256,runs/revision_A/feature_spec.md,"re:resize\(\((\d+), 256\)",x,"{:,.0f}"
+attN,paintings in attention figure,6,paper/posthoc/out/attention_selection.csv,csv:painting|-|count,x,"{:,.0f}"
+attMatch,attention paintings where predicted top = human top,5,derived,expr:v['attN']-v['attMis'],x,"{:,.0f}"
+attMis,attention mismatch count,1,paper/posthoc/out/attention_selection.csv,csv:painting|human_top=amusement|count,x,"{:,.0f}"
+attYmin,earliest year,1538,paper/posthoc/out/attention_selection.csv,csv:year|-|min,x,{:.0f}
+attYmax,latest year,1899,paper/posthoc/out/attention_selection.csv,csv:year|-|max,x,{:.0f}
+votesNat,"mean votes per artwork, ArtEmis release",5.68,runs/revision_B/fresh_holdout/composition.json,json:natural_artemis_release_v0>mean_votes_per_artwork,x,{:.2f}
+grid,pooled patch grid side,7,runs/final_selection_v3.txt,re:(\d)x\d-pooled patches,x,{:.0f}
+seedLo,first seed,42,runs/final_selection_v3.txt,json:seeds>0,x,{:.0f}
+seedHi,last seed,46,runs/final_selection_v3.txt,json:seeds>4,x,{:.0f}
+ciNinety,equivalence CI level,90,runs/final_selection_v3.txt,re:; (\d+)% percentile CI additionally for H1/H5,x,{:.0f}
+ciNinetyFive,CI level,95,runs/final_selection_v3.txt,"re:\""(\d+)% percentile CI for every difference",x,{:.0f}
+alpha,family-wise alpha,0.05,runs/final_selection_v3.txt,"re:primary family, alpha ([\d.]+)\)",x,{:.2f}
+marginRatio,margin / R1 val seed SD,2.6,derived,expr:v['margin']/v['valsdr1'],x,{:.1f}
+auditN,checkpoints in leakage audit,86,results/leakage_audit_20261102/leakage_audit.csv,csv:checkpoint|-|count,x,"{:,.0f}"
+auditExcl,checkpoints excluded by audit,54,results/leakage_audit_20261102/leakage_audit.csv,csv:checkpoint|status=excluded from test comparison|count,x,"{:,.0f}"
+phashBits,pHash bits,64,runs/final_selection_v3.txt,re:pinned (\d+)-bit DCT pHash,x,{:.0f}
+yearCut,attention paintings created before,1900,paper/posthoc/attention_figure.py,re:\(val\.year <= (\d+)\),x+1,{:.0f}
+attSeed,seed of model in attention figure,42,paper/posthoc/attention_figure.py,"re:RUN = ""runs/revision_B/step1/R1_s(\d+)""",x,{:.0f}
+attPct,attention contour percentile,80,paper/posthoc/attention_figure.py,"re:np\.quantile\(up, ([\d.]+)\)",100*x,{:.0f}

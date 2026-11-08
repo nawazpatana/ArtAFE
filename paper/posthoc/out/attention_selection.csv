@@ -1,0 +1,7 @@
+painting,year,human_top,human_top_share,n_votes,pred_top,pred_top_p,map_max,map_min
+alfred-sisley_bristol-channel-from-penarth-evening-1897,1897,contentment,1.0,5,contentment,0.6047053797798054,0.20830422639846802,3.311250162951751e-10
+gustave-moreau_arabian-poet-persian-1886,1886,awe,1.0,5,awe,0.43182620063991517,0.5275729298591614,6.347755220764695e-12
+lucas-cranach-the-elder_arrest-of-christ-1538,1538,fear,1.0,5,fear,0.3531498329685542,0.5408245921134949,8.769231499172747e-06
+edvard-munch_death-in-the-sickroom-1893,1893,sadness,1.0,5,sadness,0.804101728384023,0.725518524646759,1.0102517933319177e-07
+hugo-simberg_morning-milking-1895,1895,amusement,0.8333333333333334,6,contentment,0.36820228274540895,0.41934844851493835,1.6644897682382975e-09
+henri-de-toulouse-lautrec_the-jockey-1899,1899,excitement,1.0,5,excitement,0.38045608456850355,0.192340686917305,8.391953087993897e-08

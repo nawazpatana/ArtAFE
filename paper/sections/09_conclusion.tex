@@ -1,0 +1,9 @@
+\section{Conclusion}\label{sec:conclusion}
+
+We set out to test whether explicit measurable attributes and emotion-conditioned spatial attention help a lightweight model predict how people respond emotionally to paintings, beyond what a frozen CLIP embedding provides. Three statements need to be kept apart.
+
+\emph{What was implemented.} ArtFAE-Net fuses a frozen CLIP ViT-L/14@336 embedding with \val{nAttr} deterministic image measurements and a template sentence derived from four of them, through a gated fusion module, and adds per-emotion spatial attention over pooled patch tokens. It has \val{parr1} trainable parameters and is trained on cached features.
+
+\emph{What was observed.} On a fresh, pre-registered holdout of \val{nHold} artworks, the full model predicted the vote distribution no better than a \val{parprobe}-parameter linear probe on the same embedding (H5), and no better, in practical terms, than the same model without its attribute inputs (H1). Class weighting raised macro-F1 by \val{H4mf} at a small cost in distribution fit, as the optimum of the weighted objective predicts (H4). The two architecture effects selected on validation did not replicate (H2, H3). The model never predicted plurality anger correctly, and the annotations show why plurality anger is a weak target on ArtEmis.
+
+\emph{What remains unresolved.} We have no evidence that the attributes or the attention maps explain the model's predictions or the emotions of viewers; we did not assess aesthetic quality; and we do not claim reliable recognition of all nine emotions, of anger in particular, or superiority over other methods. Within this setting, performance is determined by the frozen backbone, not by the fusion head. Future work that adds structure to frozen encoders for subjective visual tasks should demonstrate its value against a well-trained linear probe, with seed variance, equivalence margins and a holdout that was never used during development.

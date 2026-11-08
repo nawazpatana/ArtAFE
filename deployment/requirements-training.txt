@@ -1,0 +1,8 @@
+-r ../app/requirements.txt
+scipy
+scikit-learn
+PyYAML
+tqdm
+matplotlib
+torchvision
+pytest

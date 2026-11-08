@@ -1,0 +1,36 @@
+{
+  "audit_official_matched_artworks": 49024,
+  "kaggle_metadata_paintings": 49056,
+  "common_painting_identifiers": 49018,
+  "style_disagreements_excluded": 492,
+  "official_matches_absent_from_kaggle_csv_excluded": 6,
+  "kaggle_metadata_not_in_official_matches": 38,
+  "eligible_consistent_style_and_image_artworks": 48526,
+  "selected_artworks": 20000,
+  "split_artworks": {
+    "train": 14000,
+    "val": 3000,
+    "test": 3000
+  },
+  "selected_human_annotation_rows": 112722,
+  "split_human_annotations": {
+    "test": 16968,
+    "train": 78795,
+    "val": 16959
+  },
+  "selected_paintings_by_stratum": {
+    "TOP_VOTE_TIE": 5003,
+    "amusement": 1322,
+    "anger": 59,
+    "awe": 2352,
+    "contentment": 6166,
+    "disgust": 350,
+    "excitement": 728,
+    "fear": 1280,
+    "sadness": 1485,
+    "something_else": 1255
+  },
+  "seed": 42,
+  "policy": "ArtEmis official emotion labels and art styles only; exclude Kaggle art-style disagreements for conservative pilot.",
+  "warning": "Custom pilot split, not official ArtEmis benchmark split. Filename agreement is not independent visual authenticity verification. Images remain in original folder."
+}

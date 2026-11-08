@@ -1,0 +1,83 @@
+\section{Results}\label{sec:results}
+
+\subsection{Development history on the reused test set (superseded)}\label{sec:res-dev}
+Table~\ref{tab:devhistory} summarises the three earlier evaluations. They are superseded by the pre-registered holdout and are reported only so that the path to the hypotheses is visible. Three observations shaped the study. First, the \emph{backbone} mattered most: replacing B/32 by L/14@336 features under the same head lowered softCE after temperature scaling by \val{e3d} (\val{ciNinetyFive}\% CI [\val{e3lo}, \val{e3hi}]) and raised macro-F1 by \val{e3mf}. Second, the \emph{training data} mattered for distribution fit but not for classification: the B/32 model trained on the 43K set reached softCE \val{e2ceR1} against \val{e2ceR0n} for the same architecture trained on the paper 14K set, while their macro-F1 difference was \val{e2mf} (\val{ciNinetyFive}\% CI [\val{e2mflo}, \val{e2mfhi}]). Third, the B/32 add-on ladder raised macro-F1 (from \val{e1mfR1} for R1 to \val{e1mfR4b} for the full ladder) while softCE got worse (\val{e2ceR1} to \val{e1ceR4b}). None of the head modifications approached the effect of the backbone, which motivated the question of whether the head contributes anything at all.
+
+\input{tables/tab_dev_history}
+
+\subsection{Validation ablations}\label{sec:res-val}
+Table~\ref{tab:valabl} reports the controlled L/14 ablations on validation, all selected by validation softCE. R1 reached softCE \val{valcer1} with a seed standard deviation of \val{valsdr1}. Removing the numerical attributes (\val{vdnonum}), the attribute text (\val{vdnotext}) or both (\val{vdnoattr}) changed softCE by less than the seed standard deviation, and recomputing the attributes on CLIP's centre crop changed nothing (\val{vdcrop}). Two module changes looked beneficial. AGF-only had the lowest validation softCE of all models (\val{vdagf} relative to R1, with a \val{ciNinetyFive}\% interval excluding zero), and removing ECSA lowered softCE (\val{vdnoecsa}, \val{ciNinetyFive}\% CI [\val{vdecsalo}, \val{vdecsahi}]) while lowering macro-F1 by \val{vdecsamf}, which suggested a trade-off between distribution fit and classification. Removing only the gate (concatenation instead of gated fusion) made softCE worse (\val{vdnoagf}). Class weighting raised macro-F1 by \val{vdwmf} at a softCE cost of \val{vdw}. With the shared recipe, the linear probe was clearly worse (\val{vdprobeS}), but with its own training budget it came within \val{vdprobe} of R1, and the MLP and B5 baselines were at least as good as R1 (\val{vdmlp} and \val{vdbfive}).  The selected epochs are also informative. R1 reached its lowest validation softCE after \val{r1Ep} epochs on average, whereas the linear probe with its own budget needed \val{probeEp}: the fusion network fits the training distribution within a few passes and then begins to overfit, while the probe improves slowly and steadily. With the shared recipe the probe was simply stopped too early, which is why its first result (\val{vdprobeS}) understated what a linear model on the same features can do. A baseline that is trained less carefully than the proposed model can create the appearance of an architectural gain.These observations became H1--H5.
+
+\input{tables/tab_val_ablations}
+
+\subsection{Pre-registered holdout}\label{sec:res-holdout}
+Table~\ref{tab:hyp} and Figure~\ref{fig:forest} give the confirmatory results; Table~\ref{tab:holdoutmodels} gives every model's metrics.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_forest.pdf}
+\caption{Pre-registered hypotheses on the fresh holdout (per-seed-mean contrast). Left: difference in softCE (A $-$ B) with \val{ciNinetyFive}\% bootstrap intervals (thin) and, for the equivalence hypotheses H1 and H5, \val{ciNinety}\% intervals (thick); the shaded band is the $\pm$\val{margin} equivalence margin. Right: difference in macro-F1, which is tested only inside H3 and H4. Filled markers: hypothesis supported after Holm correction; open markers: not supported, or descriptive.}
+\label{fig:forest}
+\end{figure}
+
+\input{tables/tab_hypotheses}
+
+\paragraph{H5: a linear probe matches the full model} The \val{parprobe}-parameter linear probe on the frozen global embedding and the \val{parr1}-parameter ArtFAE-Net differed in holdout softCE by \val{H5d} (\val{ciNinety}\% CI [\val{H5lo}, \val{H5hi}]), well inside the margin (Holm-adjusted $p = \val{H5ph}$). R1 has \val{parratio} times as many trainable parameters. The probe's macro-F1 was lower by \val{H5mf} (\val{ciNinetyFive}\% CI [\val{H5mflo}, \val{H5mfhi}]; descriptive, not tested), so the equivalence concerns distribution prediction, not dominant-emotion classification.
+
+\paragraph{H1: the attribute inputs are redundant} Removing both attribute inputs changed softCE by \val{H1d} (\val{ciNinety}\% CI [\val{H1lo}, \val{H1hi}]; Holm $p = \val{H1ph}$). The interval excludes zero, so R1 is measurably but negligibly better than the model without attributes; the difference is about a third of the margin and about a quarter of R1's seed standard deviation on the holdout (\val{sdcer1}). Macro-F1 changed by \val{H1mf} (descriptive).
+
+\paragraph{H2 and H3: validation-selected architecture effects did not replicate} AGF-only, which had the best validation softCE, was \emph{worse} than R1 on the holdout by \val{H2d} (\val{ciNinetyFive}\% CI [\val{H2lo}, \val{H2hi}]; $p = \val{H2p}$). H3 predicted that ECSA trades softCE for macro-F1; on the holdout R1 had \emph{lower} softCE than the model without ECSA (\val{H3d}, \val{ciNinetyFive}\% CI [\val{H3lo}, \val{H3hi}]) and no higher macro-F1 (\val{H3mf}, \val{ciNinetyFive}\% CI [\val{H3mflo}, \val{H3mfhi}], one-sided $p = \val{H3pmfthree}$). Both hypotheses are rejected. In both cases the sign of the softCE difference reversed between validation and holdout (Figure~\ref{fig:replication}, Section~\ref{sec:disc-replication}).
+
+\paragraph{H4: class weighting trades fidelity for minority recognition} Class weighting raised macro-F1 by \val{H4mf} (\val{ciNinetyFive}\% CI [\val{H4mflo}, \val{H4mfhi}]) and negative-sentiment F1 by \val{H4neg}, while raising softCE by \val{H4d} (\val{ciNinetyFive}\% CI [\val{H4lo}, \val{H4hi}]); both components were significant and H4 is supported (Holm $p = \val{H4ph}$). This is the trade-off predicted by Eq.~\eqref{eq:pstar}.
+
+\input{tables/tab_holdout_models}
+
+\paragraph{The full picture} Figure~\ref{fig:tradeoff} places every model in the softCE--macro-F1 plane. The unweighted models (R1, its ablations, the probe and the MLP) occupy a narrow band of softCE (from \val{cer1} to \val{ceagfonly}), within which macro-F1 varies by less than one point. The models that change the training objective, class weighting and R3, move up and to the left: more macro-F1, worse distribution fit. R3 (sampler and presence head) cost far more softCE (\val{cer3}) than class weighting (\val{ceweighted}) for less macro-F1 (\val{mfr3} versus \val{mfweighted}). The existing R3 checkpoints selected by validation macro-F1 (R3$_{\text{MF1}}$, descriptive only) had the worst softCE (\val{cer3mf1}). R1's softCE seed standard deviation on the holdout was \val{sdcer1}, larger than every softCE difference among the unweighted models.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/fig3_tradeoff.pdf}
+\caption{Distribution fit versus classification on the holdout: softCE (x-axis reversed; better to the right) against macro-F1 for every pre-registered model, with seed standard deviations as error bars. Models that change the training objective (class weighting, R3) gain macro-F1 at a cost in softCE; the architecture variants do not separate.}
+\label{fig:tradeoff}
+\end{figure}
+
+\paragraph{Ensembles (descriptive)} Averaging the five seeds' probabilities lowered R1's softCE to \val{ensr1} but left the probe unchanged (\val{ensprobe}); as ensembles, the probe was \val{ensH5d} worse than R1 (\val{ciNinetyFive}\% CI [\val{ensH5lo}, \val{ensH5hi}]), the model without attributes was \val{ensH1d} relative to R1, and class weighting no longer cost softCE (\val{ensH4d}) while still adding \val{ensH4mf} macro-F1 (Tables~\ref{tab:ensmodels} and \ref{tab:enscontrasts}). The ensemble advantage of the nonlinear heads reflects diversity between seeds, which the near-deterministic probe lacks; it is reported for completeness and does not change any decision.
+
+\input{tables/tab_ensemble_models}
+\input{tables/tab_ensemble_contrasts}
+
+\subsection{Unique-top versus tied artworks (post hoc)}\label{sec:res-ties}
+SoftCE has a floor equal to the entropy of the votes, which is \val{entU} on unique-top artworks and \val{entT} on tied ones (Table~\ref{tab:ties}). R1's softCE was \val{ceur1} on unique-top and \val{cetr1} on tied artworks, so the excess over the floor (the KL) was similar in both groups (\val{klur1} and \val{kltr1}): most of the difference in softCE between the groups is irreducible disagreement among annotators, not model error. Class weighting raised softCE on unique-top artworks (\val{dWu}) but lowered it on tied ones (\val{dWt}). This is consistent with Eq.~\eqref{eq:pstar}: on contested artworks the votes are spread over several emotions, including rarer ones, and moving mass towards rare emotions brings the prediction closer to the spread of the votes, whereas on unique-top artworks it moves mass away from the dominant emotion.
+
+\input{tables/tab_ties}
+
+\subsection{Per-class results and anger}\label{sec:res-anger}
+Table~\ref{tab:perclass} and Figure~\ref{fig:perclass} give per-class F1 on the holdout (post hoc). F1 ranged from \val{conf1r1} for contentment, the most frequent emotion (\val{nConHold} unique-top artworks), to \val{angf1r1} for anger: \emph{R1 never predicted anger correctly}. Class weighting raised excitement (\val{exf1r1} to \val{exf1w}) and disgust (\val{disf1r1} to \val{disf1w}) and left contentment unchanged (\val{conf1w}); its anger F1 was \val{angf1w}, and R3's \val{angf1r3}. The ranking ability for anger is better than these F1 values suggest: R1's anger-presence AUROC was \val{aurocr1}. Anger is thus partly detectable as a minority response but almost never the plurality prediction.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_perclass.pdf}
+\caption{Per-class F1 on the holdout's unique-top artworks for R1, class-weighted R1 and R3 (mean $\pm$ seed SD; post hoc). Support per class is given under each label.}
+\label{fig:perclass}
+\end{figure}
+
+\input{tables/tab_perclass}
+
+The annotations explain why (Table~\ref{tab:anger}). In the 43K training set anger is the unique plurality of only \val{angUniq43} artworks (\val{angUniq43pct}\%), and ties for the top on \val{angTie43} more. It is a frequent \emph{minority} response: \val{angGe1} artworks (\val{angGe1pct}\%) received at least one anger vote, but anger's mean share among them is \val{angShare}. Even among the \val{angGe2} artworks with at least two anger votes, anger wins outright on only \val{angWinPct}\% and ties on \val{angTiePct}\%. With five or six votes per artwork, a unique anger plurality can rest on as few as two votes (as it did for most such artworks in the earlier test set), so the plurality label is dominated by sampling noise in exactly the class with the fewest examples. On the earlier test set only \val{angTest} artworks had anger as unique plurality, and the development models ranked anger first on \val{angRankR1} of them. On the holdout there are \val{nAngHold}. We conclude that plurality anger is not a reliable classification target on ArtEmis at this annotation depth; anger is better treated through its vote share or presence.
+
+\input{tables/tab_anger}
+\input{tables/tab_anger_models}
+
+\subsection{Artist generalisation}\label{sec:res-artist}
+In a Phase~B experiment that used neither validation nor test data, \val{s2nArt} artists were held out entirely (\val{s2nWorks} artworks) and compared with a size-matched control of artworks by artists seen in training (training set of \val{s2train} artworks). softCE was higher for unseen artists by \val{s2gap} (artist-cluster bootstrap \val{ciNinetyFive}\% CI [\val{s2lo}, \val{s2hi}]), but macro-F1 was also higher (\val{s2mf}), and the unseen-artist set had a different emotion mix and higher vote entropy (Table~\ref{tab:artist}). The gap therefore mixes generalisation with composition and should not be read as a pure artist effect.
+
+On the holdout, the \val{nAbsWorks} artworks by the \val{nAbsArt} artists absent from the 43K training set (\val{absNU} unique-top) had lower softCE than the full holdout for every model (R1: \val{abscer1}), and the hypothesis contrasts within this subset were small and imprecise (for example, probe $-$ R1 \val{absH5}; Table~\ref{tab:artistholdout}). With so few artworks this population is descriptive only; it gives no indication that the conclusions depend on artist overlap.
+
+\input{tables/tab_artist_s2}
+\input{tables/tab_artist_holdout}
+
+\subsection{Reference baselines (post hoc)}\label{sec:res-baselines}
+After the pre-registered evaluation we scored two reference baselines on the frozen holdout, without retraining or tuning, and report them descriptively. The constant prediction of the mean training vote distribution reached softCE \val{blConst} (macro-F1 \val{blConstMF}), so R1 improves on a constant prediction by \val{blConstGap}. The five existing L/14 B5 concatenation baselines, selected by validation softCE and checked to reproduce their saved validation predictions exactly, reached softCE \val{blB5} $\pm$ \val{blB5sd} and macro-F1 \val{blB5mf}, that is \val{blB5d} relative to R1, slightly better in softCE and on a par in macro-F1 (Table~\ref{tab:holdoutbaselines}). Constant predictors on validation and the earlier test set are in Table~\ref{tab:baselines}; the conclusions are the same.
+
+\input{tables/tab_baselines}
+\input{tables/tab_holdout_baselines}

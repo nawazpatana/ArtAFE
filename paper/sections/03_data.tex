@@ -1,0 +1,30 @@
+\section{Data}\label{sec:data}
+
+\subsection{ArtEmis and WikiArt}
+We use the official ArtEmis release \citep{achlioptas2021artemis} and the corresponding WikiArt images \citep{tan2019artgan}. Aggregating the release by artwork gives \val{nNat} artworks with \val{votesNat} votes per artwork on average. For every artwork we compute the vote share $y_c$ of each of the nine emotions (``something else'' is a class), a binary presence indicator (at least one vote for $c$), and whether a single emotion has strictly the most votes (\emph{unique-top}) or two or more emotions tie for the top (\emph{tied}). Distribution metrics use all artworks; classification metrics use unique-top artworks only, because a tied artwork has no single correct label.
+
+\subsection{Splits used during development}\label{sec:splits}
+Table~\ref{tab:data} lists every split. Two different 14K/3K/3K ``20K'' subsets exist in this project. The first (v1) is a seed-controlled selection whose class proportions follow the natural ArtEmis distribution. The second (v2), described in its accompanying record only as ``user-reviewed'', is the subset whose validation and test splits were used for every development evaluation, and whose \val{nP14}-artwork training split is the ``paper 14K'' training set. \textbf{The procedure that selected v2 is unknown}: no generator script, review protocol or log survives, so we describe it empirically (Appendix Table~\ref{tab:v2}). Relative to the full release, v2 is enriched in anger (\val{v2angEnr}$\times$) and disgust (\val{v2disEnr}$\times$), while v1 is not; the two subsets share \val{v1v2shared} of their 20K artworks but only \val{v1v2train} of their training artworks. Because the validation (\val{nVal} artworks) and earlier test (\val{nTest}) splits come from v2, their emotion mix is not the natural one, which is one reason the confirmatory evaluation uses a fresh holdout drawn from the remaining natural pool.
+
+The \val{n43k}-artwork training set used by every model in the main comparison (``43K train'') is every ArtEmis artwork with a usable local image, minus the v2 validation and test artworks, without class enrichment. All splits are disjoint at the artwork level.
+
+\input{tables/tab_data}
+
+\subsection{The fresh holdout}\label{sec:holdout}
+After the third development evaluation the earlier test set had been used too often to support confirmatory claims (Section~\ref{sec:protocol}). We therefore built a holdout from ArtEmis artworks that had never been used. An artwork was eligible if its painting key did not occur in any earlier image pool or manifest (the 43K train, validation and test sets, both 20K subsets, the paper 14K set and two superseded builds), if the key mapped to exactly one ArtEmis artwork, and if its image decoded fully. Table~\ref{tab:exclusions} accounts for every artwork.
+
+\paragraph{Near-duplicate screening}
+WikiArt contains several reproductions of some artworks (different photographs, scans, crops or colour grading of the same painting). We computed a \val{phashBits}-bit DCT perceptual hash (pHash) for every candidate and every reference image (43K train, validation, earlier test and the whole v2 subset) and flagged every pair within Hamming distance \val{hamming}. On a set of \val{phashQCn} previously recorded duplicate pairs the pinned hash reproduced \val{phashQC8} at this threshold, and in a dry run with validation as a stand-in it recovered all \val{dryDup} known validation--train duplicates. Each of the \val{nPairs} flagged pairs was classified visually from a side-by-side contact sheet as ``same artwork'', ``same artwork, different reproduction'', ``uncertain'' or ``different'', with a one-line reason; \textbf{an uncertain pair counted as a duplicate}, and the holdout artwork of every pair not classified as different was excluded (Appendix Table~\ref{tab:dups}). This removed \val{nDupEx} artworks (\val{nDupRepro} reproductions, \val{nDupUnc} uncertain, \val{nDupSame} identical), leaving \val{nHold} artworks, of which \val{nHoldU} are unique-top.
+
+\input{tables/tab_exclusions}
+
+\paragraph{Composition}
+The holdout's tied fraction (\val{tiedHold}) is close to that of the full release (\val{tiedNat}), and its unique-top class shares follow the natural distribution (Table~\ref{tab:data}); anger is the unique top emotion of only \val{nAngHold} artworks. The holdout contains \val{nArtists} artists; \val{nAbsArt} of them, with \val{nAbsWorks} artworks, do not appear in the 43K training set and form a secondary, descriptive population for artist generalisation.
+
+\subsection{Known data issues}\label{sec:known-issues}
+\begin{itemize}
+\item \textbf{Filename-stem bug.} Painting keys were derived with a function that removes everything after the last dot in a file name. In ArtEmis this affects only artist slugs that contain dots (for example \texttt{m.c.-escher}); the \val{nAmb} artworks of these \val{nAmbStems} artists collapse onto \val{nAmbStems} keys. The holdout builder therefore excluded them as ``ambiguous'', and the earlier dataset builder had already failed to match their images, so none of them was used anywhere. The bug can only remove artworks, not leak them; it was documented before the evaluation and left unchanged because the code was pinned.
+\item \textbf{Two corrupt archive entries.} Two image files failed their checksum on extraction. One does not decode, but it is not an ArtEmis artwork; the other decodes and its artwork had already been used. Neither is in the holdout, and the decode check excluded \val{nUndec} artworks.
+\item \textbf{Provenance of v2.} As described above, the selection rule of the subset behind all development test numbers cannot be reproduced.
+\item \textbf{Reproductions in the earlier test set.} A pHash screen of the earlier splits found \val{testDupN} test artworks that are different reproductions of a 43K-train artwork (Appendix Table~\ref{tab:dups}). Removing them changes development results negligibly (for L/14 R1, macro-F1 changes by \val{dedupD}), but it shows that the earlier test set was not fully independent of the training set.
+\end{itemize}

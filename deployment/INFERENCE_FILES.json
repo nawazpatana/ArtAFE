@@ -1,0 +1,57 @@
+[
+  {
+    "path": "app/assets/clip/pytorch_model.bin",
+    "bytes": 1711974081,
+    "sha256": "c6032c2e0caae3dc2d4fba35535fa6307dbb49df59c7e182b1bc4b3329b81801"
+  },
+  {
+    "path": "app/assets/models/r1/s42/best.pt",
+    "bytes": 3057223,
+    "sha256": "2ac5f447593fcad2c1b9d58790d466f3d745cecd34daff018b444fda59d89aca"
+  },
+  {
+    "path": "app/assets/models/r1/s43/best.pt",
+    "bytes": 3057223,
+    "sha256": "7525f2e6770e41eed8fa062f6bb9c041a9c6172d7671747629822f61711d2111"
+  },
+  {
+    "path": "app/assets/models/r1/s44/best.pt",
+    "bytes": 3057223,
+    "sha256": "6cb9df03c27c59d2662b980f01670649740b3dd50363c0ecebac0e4aac15ba1e"
+  },
+  {
+    "path": "app/assets/models/r1/s45/best.pt",
+    "bytes": 3057223,
+    "sha256": "0ad58b5fe0253823e1c40fea2ecd6b9c5d8d017617e53aa4972112ad8ced5ef6"
+  },
+  {
+    "path": "app/assets/models/r1/s46/best.pt",
+    "bytes": 3057223,
+    "sha256": "e550fd6755ab7637c59239d993ed6d6284fdb0fe11a1bc8eb789a6b19289a6d8"
+  },
+  {
+    "path": "app/assets/models/r3/s42/best.pt",
+    "bytes": 3062459,
+    "sha256": "c68a0b5c28a6ea0e0f74f1a281c5b034fe66aa1e9f04704e925eb7cf7253280c"
+  },
+  {
+    "path": "app/assets/models/r3/s43/best.pt",
+    "bytes": 3062459,
+    "sha256": "9c7bbc2fa233076cffa3534f787a1af65234a27588264438b56105b9e1565340"
+  },
+  {
+    "path": "app/assets/models/r3/s44/best.pt",
+    "bytes": 3062459,
+    "sha256": "7bf6a6923bf993e628ed3fb2eb8a285623447c8ef2311fe1c326e12bfa55dc7b"
+  },
+  {
+    "path": "app/assets/models/r3/s45/best.pt",
+    "bytes": 3062459,
+    "sha256": "31006613c240ca1cc29572aae766a6b23e15f1b769d2d0c8b4a2261a25a426e3"
+  },
+  {
+    "path": "app/assets/models/r3/s46/best.pt",
+    "bytes": 3062459,
+    "sha256": "710420eaa78c4e0461152223d10dc7bab4d235cbe7a59f5291e622c72d12cc21"
+  }
+]
